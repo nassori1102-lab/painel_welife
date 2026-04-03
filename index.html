@@ -4,252 +4,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WeLife Saúde — Portal Administrativo & Parceiros</title>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --dark: #2d3f4f;
-  --teal: #7da8a0;
-  --teal-light: #a8c8c2;
-  --teal-pale: #e8f2f0;
-  --teal-dark: #5a8880;
-  --teal-accent: #4a9e95;
-  --white: #ffffff;
-  --gray-50: #f8fafb;
-  --gray-100: #f0f4f5;
-  --gray-200: #e2e8ea;
-  --gray-300: #c8d4d6;
-  --gray-400: #9aadaf;
-  --gray-500: #6b8082;
-  --gray-600: #4a5e60;
-  --text-main: #2d3f4f;
-  --text-secondary: #5a7275;
-  --text-light: #8faab0;
-  --success: #3d9970;
-  --warning: #f4a524;
-  --danger: #e05c5c;
-  --info: #4a9cc7;
-  --sidebar-w: 240px;
-  --header-h: 60px;
-  --shadow-sm: 0 1px 3px rgba(45,63,79,.08);
-  --shadow: 0 2px 12px rgba(45,63,79,.10);
-  --shadow-lg: 0 8px 32px rgba(45,63,79,.14);
-  --radius: 10px;
-  --radius-sm: 6px;
-  --radius-lg: 16px;
+  --dark:#2d3f4f;--teal:#7da8a0;--teal-light:#a8c8c2;--teal-pale:#e8f2f0;
+  --teal-dark:#5a8880;--teal-accent:#4a9e95;--white:#fff;--gray-50:#f8fafb;
+  --gray-100:#f0f4f5;--gray-200:#e2e8ea;--gray-300:#c8d4d6;--gray-400:#9aadaf;
+  --gray-500:#6b8082;--gray-600:#4a5e60;--text-main:#2d3f4f;--text-secondary:#5a7275;
+  --text-light:#8faab0;--success:#3d9970;--warning:#f4a524;--danger:#e05c5c;--info:#4a9cc7;
+  --sidebar-w:240px;--header-h:60px;
+  --shadow-sm:0 1px 3px rgba(45,63,79,.08);--shadow:0 2px 12px rgba(45,63,79,.10);
+  --shadow-lg:0 8px 32px rgba(45,63,79,.14);--radius:10px;--radius-sm:6px;--radius-lg:16px;
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { font-family:'Nunito',sans-serif; background:var(--gray-50); color:var(--text-main); font-size:14px; }
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Nunito',sans-serif;background:var(--gray-50);color:var(--text-main);font-size:14px;}
 
-/* ── LOGIN ── */
-#login-screen {
-  position:fixed; inset:0; background:linear-gradient(135deg,var(--dark) 0%,#1e2d38 50%,#243540 100%);
-  display:flex; align-items:center; justify-content:center; z-index:9999;
-}
-.login-card {
-  background:var(--white); border-radius:var(--radius-lg); padding:48px 40px; width:400px;
-  box-shadow:var(--shadow-lg);
-}
-.login-logo { text-align:center; margin-bottom:32px; }
-.login-logo .logo-we { font-size:38px; font-weight:800; color:var(--dark); letter-spacing:-1px; }
-.login-logo .logo-life { font-size:38px; font-weight:800; color:var(--teal); letter-spacing:-1px; }
-.login-logo .logo-sub { font-size:11px; color:var(--text-light); letter-spacing:2px; text-transform:uppercase; margin-top:4px; }
-.login-card h2 { font-size:18px; font-weight:700; color:var(--dark); margin-bottom:4px; }
-.login-card p { font-size:13px; color:var(--text-secondary); margin-bottom:24px; }
-.form-group { margin-bottom:16px; }
-.form-group label { display:block; font-size:12px; font-weight:600; color:var(--text-secondary); margin-bottom:6px; text-transform:uppercase; letter-spacing:.5px; }
-.form-group input, .form-group select, .form-group textarea {
-  width:100%; padding:10px 14px; border:1.5px solid var(--gray-200); border-radius:var(--radius-sm);
-  font-family:'Nunito',sans-serif; font-size:14px; color:var(--text-main); background:var(--white);
-  transition:.2s; outline:none;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(125,168,160,.15); }
-.btn { display:inline-flex; align-items:center; gap:7px; padding:10px 20px; border-radius:var(--radius-sm); border:none; cursor:pointer; font-family:'Nunito',sans-serif; font-size:14px; font-weight:600; transition:.2s; }
-.btn-primary { background:var(--teal-accent); color:var(--white); }
-.btn-primary:hover { background:var(--teal-dark); transform:translateY(-1px); }
-.btn-secondary { background:var(--gray-100); color:var(--text-main); border:1.5px solid var(--gray-200); }
-.btn-secondary:hover { background:var(--gray-200); }
-.btn-danger { background:var(--danger); color:var(--white); }
-.btn-success { background:var(--success); color:var(--white); }
-.btn-sm { padding:6px 14px; font-size:13px; }
-.btn-full { width:100%; justify-content:center; padding:13px; font-size:15px; }
-.login-role { display:flex; gap:8px; margin-bottom:20px; }
-.role-btn { flex:1; padding:10px; border:1.5px solid var(--gray-200); border-radius:var(--radius-sm); background:var(--white); cursor:pointer; font-family:'Nunito',sans-serif; font-size:13px; font-weight:600; color:var(--text-secondary); transition:.2s; text-align:center; }
-.role-btn.active { border-color:var(--teal-accent); background:var(--teal-pale); color:var(--teal-dark); }
+/* LOGIN */
+#login-screen{position:fixed;inset:0;background:linear-gradient(135deg,var(--dark) 0%,#1e2d38 50%,#243540 100%);display:flex;align-items:center;justify-content:center;z-index:9999;}
+.login-card{background:var(--white);border-radius:var(--radius-lg);padding:48px 40px;width:400px;box-shadow:var(--shadow-lg);}
+.login-logo{text-align:center;margin-bottom:32px;}
+.logo-we{font-size:38px;font-weight:800;color:var(--dark);letter-spacing:-1px;}
+.logo-life{font-size:38px;font-weight:800;color:var(--teal);letter-spacing:-1px;}
+.logo-sub{font-size:11px;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+.login-card h2{font-size:18px;font-weight:700;margin-bottom:4px;}
+.login-card p{font-size:13px;color:var(--text-secondary);margin-bottom:24px;}
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:14px;color:var(--text-main);background:var(--white);transition:.2s;outline:none;}
+.form-group input:focus,.form-group select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(125,168,160,.15);}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;transition:.2s;}
+.btn-primary{background:var(--teal-accent);color:var(--white);}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-1px);}
+.btn-secondary{background:var(--gray-100);color:var(--text-main);border:1.5px solid var(--gray-200);}
+.btn-secondary:hover{background:var(--gray-200);}
+.btn-danger{background:var(--danger);color:var(--white);}
+.btn-success{background:var(--success);color:var(--white);}
+.btn-sm{padding:6px 14px;font-size:13px;}
+.btn-full{width:100%;justify-content:center;padding:13px;font-size:15px;}
+.login-role{display:flex;gap:8px;margin-bottom:20px;}
+.role-btn{flex:1;padding:10px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);background:var(--white);cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:600;color:var(--text-secondary);transition:.2s;text-align:center;}
+.role-btn.active{border-color:var(--teal-accent);background:var(--teal-pale);color:var(--teal-dark);}
 
-/* ── LAYOUT ── */
-#app { display:none; }
-.sidebar {
-  position:fixed; left:0; top:0; bottom:0; width:var(--sidebar-w);
-  background:var(--dark); display:flex; flex-direction:column; z-index:100;
-  transition:.3s;
-}
-.sidebar-logo {
-  padding:18px 20px; border-bottom:1px solid rgba(255,255,255,.08);
-  display:flex; align-items:center; gap:10px;
-}
-.sidebar-logo .logo-text .we { font-size:22px; font-weight:800; color:var(--white); letter-spacing:-1px; }
-.sidebar-logo .logo-text .life { font-size:22px; font-weight:800; color:var(--teal-light); letter-spacing:-1px; }
-.sidebar-logo .logo-text .sub { font-size:9px; color:rgba(255,255,255,.4); letter-spacing:2px; text-transform:uppercase; display:block; }
-.sidebar-nav { flex:1; overflow-y:auto; padding:12px 0; }
-.nav-section { padding:8px 20px 4px; font-size:10px; font-weight:700; color:rgba(255,255,255,.3); letter-spacing:1.5px; text-transform:uppercase; }
-.nav-item {
-  display:flex; align-items:center; gap:10px; padding:9px 20px; cursor:pointer;
-  color:rgba(255,255,255,.6); font-size:13.5px; font-weight:500; transition:.2s;
-  border-left:3px solid transparent; margin:1px 0; position:relative;
-}
-.nav-item:hover { color:var(--white); background:rgba(255,255,255,.05); }
-.nav-item.active { color:var(--white); background:rgba(125,168,160,.15); border-left-color:var(--teal-light); }
-.nav-icon { font-size:16px; width:20px; text-align:center; }
-.nav-badge { margin-left:auto; background:var(--teal-accent); color:var(--white); font-size:10px; font-weight:700; padding:2px 7px; border-radius:20px; }
-.nav-sub { padding-left:50px; }
-.nav-sub .nav-item { padding:7px 20px 7px 0; font-size:13px; color:rgba(255,255,255,.5); }
-.nav-sub .nav-item.active { color:var(--teal-light); border-left-color:transparent; background:transparent; }
-.sidebar-footer {
-  padding:16px 20px; border-top:1px solid rgba(255,255,255,.08);
-  display:flex; align-items:center; gap:10px;
-}
-.user-avatar { width:34px; height:34px; border-radius:50%; background:var(--teal-accent); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:var(--white); flex-shrink:0; }
-.user-info .name { font-size:13px; font-weight:600; color:var(--white); }
-.user-info .role { font-size:11px; color:rgba(255,255,255,.4); }
-.header {
-  position:fixed; left:var(--sidebar-w); right:0; top:0; height:var(--header-h);
-  background:var(--white); border-bottom:1px solid var(--gray-200); display:flex;
-  align-items:center; padding:0 24px; gap:16px; z-index:50; box-shadow:var(--shadow-sm);
-}
-.header-title { font-size:17px; font-weight:700; color:var(--text-main); flex:1; }
-.header-search { position:relative; }
-.header-search input { padding:8px 14px 8px 36px; border:1.5px solid var(--gray-200); border-radius:20px; font-family:'Nunito',sans-serif; font-size:13px; width:240px; outline:none; transition:.2s; }
-.header-search input:focus { border-color:var(--teal); width:280px; }
-.header-search .search-icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:14px; color:var(--gray-400); }
-.header-actions { display:flex; align-items:center; gap:8px; }
-.icon-btn { width:36px; height:36px; border-radius:50%; background:var(--gray-100); border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:16px; transition:.2s; position:relative; }
-.icon-btn:hover { background:var(--gray-200); }
-.notif-dot { position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--danger); border:2px solid var(--white); }
-.main { margin-left:var(--sidebar-w); margin-top:var(--header-h); padding:24px; min-height:calc(100vh - var(--header-h)); }
+/* LAYOUT */
+#app{display:none;}
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:var(--dark);display:flex;flex-direction:column;z-index:100;}
+.sidebar-logo{padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;}
+.sidebar-logo .logo-text .we{font-size:22px;font-weight:800;color:var(--white);letter-spacing:-1px;}
+.sidebar-logo .logo-text .life{font-size:22px;font-weight:800;color:var(--teal-light);letter-spacing:-1px;}
+.sidebar-logo .logo-text .sub{font-size:9px;color:rgba(255,255,255,.4);letter-spacing:2px;text-transform:uppercase;display:block;}
+.sidebar-nav{flex:1;overflow-y:auto;padding:12px 0;}
+.nav-section{padding:8px 20px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.3);letter-spacing:1.5px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;color:rgba(255,255,255,.6);font-size:13.5px;font-weight:500;transition:.2s;border-left:3px solid transparent;margin:1px 0;}
+.nav-item:hover{color:var(--white);background:rgba(255,255,255,.05);}
+.nav-item.active{color:var(--white);background:rgba(125,168,160,.15);border-left-color:var(--teal-light);}
+.nav-icon{font-size:16px;width:20px;text-align:center;}
+.nav-badge{margin-left:auto;background:var(--teal-accent);color:var(--white);font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;}
+.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--teal-accent);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--white);flex-shrink:0;}
+.user-info .name{font-size:13px;font-weight:600;color:var(--white);}
+.user-info .role{font-size:11px;color:rgba(255,255,255,.4);}
+.header{position:fixed;left:var(--sidebar-w);right:0;top:0;height:var(--header-h);background:var(--white);border-bottom:1px solid var(--gray-200);display:flex;align-items:center;padding:0 24px;gap:16px;z-index:50;box-shadow:var(--shadow-sm);}
+.header-title{font-size:17px;font-weight:700;flex:1;}
+.header-search{position:relative;}
+.header-search input{padding:8px 14px 8px 36px;border:1.5px solid var(--gray-200);border-radius:20px;font-family:'Nunito',sans-serif;font-size:13px;width:240px;outline:none;transition:.2s;}
+.header-search input:focus{border-color:var(--teal);width:280px;}
+.header-search .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--gray-400);}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:.2s;position:relative;}
+.icon-btn:hover{background:var(--gray-200);}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--white);}
+.main{margin-left:var(--sidebar-w);margin-top:var(--header-h);padding:24px;min-height:calc(100vh - var(--header-h));}
 
-/* ── SECTIONS ── */
-.section { display:none; }
-.section.active { display:block; }
+/* SECTIONS */
+.section{display:none;}
+.section.active{display:block;}
 
-/* ── CARDS ── */
-.card { background:var(--white); border-radius:var(--radius); border:1px solid var(--gray-200); padding:20px; }
-.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; }
-.card-title { font-size:15px; font-weight:700; color:var(--text-main); }
-.card-subtitle { font-size:12px; color:var(--text-light); margin-top:2px; }
+/* ALERTS BAR - FIXED TOP */
+.alerts-bar{background:var(--white);border-bottom:1px solid var(--gray-200);padding:8px 24px;margin-left:var(--sidebar-w);position:fixed;top:var(--header-h);right:0;left:0;z-index:49;display:flex;gap:10px;flex-wrap:wrap;}
+.alert-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;transition:.2s;border:1px solid transparent;}
+.alert-chip:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);}
+.alert-chip.warn{background:#fff8e0;color:#8a6200;border-color:#fcd97a;}
+.alert-chip.danger{background:#fdeaea;color:#8a2020;border-color:#f5b5b5;}
+.alert-chip.info{background:var(--teal-pale);color:var(--teal-dark);border-color:var(--teal-light);}
+.main-with-alerts{margin-top:calc(var(--header-h) + 40px);}
 
-/* ── STAT CARDS ── */
-.stats-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px; }
-.stat-card { background:var(--white); border-radius:var(--radius); border:1px solid var(--gray-200); padding:18px 20px; position:relative; overflow:hidden; }
-.stat-card::after { content:''; position:absolute; top:0; right:0; width:4px; height:100%; }
-.stat-card.c-teal::after { background:var(--teal-accent); }
-.stat-card.c-success::after { background:var(--success); }
-.stat-card.c-warning::after { background:var(--warning); }
-.stat-card.c-info::after { background:var(--info); }
-.stat-card.c-danger::after { background:var(--danger); }
-.stat-label { font-size:11px; font-weight:700; color:var(--text-light); text-transform:uppercase; letter-spacing:.8px; margin-bottom:6px; }
-.stat-value { font-size:26px; font-weight:800; color:var(--text-main); line-height:1; margin-bottom:6px; }
-.stat-delta { font-size:12px; display:flex; align-items:center; gap:4px; }
-.stat-delta.up { color:var(--success); }
-.stat-delta.down { color:var(--danger); }
-.stat-icon { position:absolute; right:16px; top:16px; font-size:28px; opacity:.12; }
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);border:1px solid var(--gray-200);padding:20px;}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.card-title{font-size:15px;font-weight:700;color:var(--text-main);}
+.card-subtitle{font-size:12px;color:var(--text-light);margin-top:2px;}
 
-/* ── TABLES ── */
-.table-wrap { overflow-x:auto; }
-table { width:100%; border-collapse:collapse; }
-table th { padding:10px 14px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.6px; color:var(--text-light); background:var(--gray-50); border-bottom:1px solid var(--gray-200); text-align:left; }
-table td { padding:12px 14px; font-size:13.5px; border-bottom:1px solid var(--gray-100); vertical-align:middle; }
-table tr:hover td { background:var(--gray-50); }
-table tr:last-child td { border-bottom:none; }
+/* STAT CARDS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+.stat-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--gray-200);padding:18px 20px;position:relative;overflow:hidden;cursor:pointer;transition:.2s;}
+.stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--teal-light);}
+.stat-card::after{content:'';position:absolute;top:0;right:0;width:4px;height:100%;}
+.stat-card.c-teal::after{background:var(--teal-accent);}
+.stat-card.c-success::after{background:var(--success);}
+.stat-card.c-warning::after{background:var(--warning);}
+.stat-card.c-info::after{background:var(--info);}
+.stat-card.c-danger::after{background:var(--danger);}
+.stat-label{font-size:11px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;}
+.stat-value{font-size:26px;font-weight:800;color:var(--text-main);line-height:1;margin-bottom:6px;}
+.stat-delta{font-size:12px;display:flex;align-items:center;gap:4px;}
+.stat-delta.up{color:var(--success);}
+.stat-delta.down{color:var(--danger);}
+.stat-icon{position:absolute;right:16px;top:16px;font-size:28px;opacity:.12;}
+.stat-nav-hint{font-size:10px;color:var(--teal-accent);margin-top:4px;font-weight:600;}
 
-/* ── BADGES ── */
-.badge { display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
-.badge-success { background:#e8f5f0; color:var(--success); }
-.badge-warning { background:#fff4e0; color:var(--warning); }
-.badge-danger { background:#fdeaea; color:var(--danger); }
-.badge-info { background:#e8f2f9; color:var(--info); }
-.badge-teal { background:var(--teal-pale); color:var(--teal-dark); }
-.badge-gray { background:var(--gray-100); color:var(--gray-500); }
+/* TABLES */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+table th{padding:10px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--text-light);background:var(--gray-50);border-bottom:1px solid var(--gray-200);text-align:left;}
+table td{padding:12px 14px;font-size:13.5px;border-bottom:1px solid var(--gray-100);vertical-align:middle;}
+table tr:hover td{background:var(--gray-50);}
+table tr:last-child td{border-bottom:none;}
 
-/* ── GRID LAYOUTS ── */
-.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
-.grid-12 { display:grid; grid-template-columns:1fr 2fr; gap:20px; }
-.grid-21 { display:grid; grid-template-columns:2fr 1fr; gap:20px; }
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+.badge-success{background:#e8f5f0;color:var(--success);}
+.badge-warning{background:#fff4e0;color:var(--warning);}
+.badge-danger{background:#fdeaea;color:var(--danger);}
+.badge-info{background:#e8f2f9;color:var(--info);}
+.badge-teal{background:var(--teal-pale);color:var(--teal-dark);}
+.badge-gray{background:var(--gray-100);color:var(--gray-500);}
+.badge-admin{background:#f0e8ff;color:#6a3e9e;}
 
-/* ── FORMS ── */
-.form-row { display:grid; gap:16px; margin-bottom:16px; }
-.form-row.cols-2 { grid-template-columns:1fr 1fr; }
-.form-row.cols-3 { grid-template-columns:1fr 1fr 1fr; }
-.form-row.cols-4 { grid-template-columns:1fr 1fr 1fr 1fr; }
-fieldset { border:1.5px solid var(--gray-200); border-radius:var(--radius); padding:16px 20px; margin-bottom:20px; }
-legend { font-size:12px; font-weight:700; color:var(--teal-dark); text-transform:uppercase; letter-spacing:.8px; padding:0 8px; }
-.upload-area { border:2px dashed var(--gray-300); border-radius:var(--radius); padding:24px; text-align:center; cursor:pointer; transition:.2s; }
-.upload-area:hover { border-color:var(--teal); background:var(--teal-pale); }
-.upload-area p { font-size:13px; color:var(--text-secondary); margin-top:8px; }
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.grid-21{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
 
-/* ── TABS ── */
-.tabs { display:flex; border-bottom:2px solid var(--gray-200); margin-bottom:20px; gap:0; }
-.tab { padding:10px 20px; cursor:pointer; font-size:13.5px; font-weight:600; color:var(--text-secondary); border-bottom:2px solid transparent; margin-bottom:-2px; transition:.2s; }
-.tab.active { color:var(--teal-accent); border-bottom-color:var(--teal-accent); }
-.tab:hover { color:var(--teal-accent); }
-.tab-panel { display:none; }
-.tab-panel.active { display:block; }
+/* FORMS */
+.form-row{display:grid;gap:16px;margin-bottom:16px;}
+.form-row.cols-2{grid-template-columns:1fr 1fr;}
+.form-row.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.form-row.cols-4{grid-template-columns:1fr 1fr 1fr 1fr;}
+fieldset{border:1.5px solid var(--gray-200);border-radius:var(--radius);padding:16px 20px;margin-bottom:20px;}
+legend{font-size:12px;font-weight:700;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.8px;padding:0 8px;}
+.upload-area{border:2px dashed var(--gray-300);border-radius:var(--radius);padding:24px;text-align:center;cursor:pointer;transition:.2s;}
+.upload-area:hover{border-color:var(--teal);background:var(--teal-pale);}
+.upload-area p{font-size:13px;color:var(--text-secondary);margin-top:8px;}
 
-/* ── PIPELINE / KANBAN ── */
-.pipeline { display:flex; gap:16px; overflow-x:auto; padding-bottom:8px; }
-.pipe-col { min-width:220px; background:var(--gray-100); border-radius:var(--radius); padding:12px; }
-.pipe-header { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.8px; color:var(--text-secondary); margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; }
-.pipe-card { background:var(--white); border-radius:var(--radius-sm); padding:12px; margin-bottom:8px; border:1px solid var(--gray-200); cursor:pointer; transition:.2s; }
-.pipe-card:hover { box-shadow:var(--shadow); transform:translateY(-1px); }
-.pipe-card .client { font-size:13px; font-weight:700; color:var(--text-main); }
-.pipe-card .product { font-size:12px; color:var(--text-secondary); margin-top:2px; }
-.pipe-card .value { font-size:13px; font-weight:700; color:var(--teal-accent); margin-top:6px; }
+/* TABS */
+.tabs{display:flex;border-bottom:2px solid var(--gray-200);margin-bottom:20px;}
+.tab{padding:10px 20px;cursor:pointer;font-size:13.5px;font-weight:600;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-2px;transition:.2s;}
+.tab.active{color:var(--teal-accent);border-bottom-color:var(--teal-accent);}
+.tab:hover{color:var(--teal-accent);}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
 
-/* ── NOTIFICATION ── */
-.toast {
-  position:fixed; bottom:24px; right:24px; background:var(--dark); color:var(--white);
-  padding:14px 20px; border-radius:var(--radius); font-size:13.5px; font-weight:500;
-  box-shadow:var(--shadow-lg); z-index:9999; transform:translateY(80px); opacity:0; transition:.3s;
-  display:flex; align-items:center; gap:10px; max-width:340px;
-}
-.toast.show { transform:translateY(0); opacity:1; }
+/* PIPELINE */
+.pipeline{display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;}
+.pipe-col{min-width:220px;background:var(--gray-100);border-radius:var(--radius);padding:12px;}
+.pipe-header{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-secondary);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;}
+.pipe-card{background:var(--white);border-radius:var(--radius-sm);padding:12px;margin-bottom:8px;border:1px solid var(--gray-200);cursor:pointer;transition:.2s;}
+.pipe-card:hover{box-shadow:var(--shadow);transform:translateY(-1px);}
+.pipe-card .client{font-size:13px;font-weight:700;}
+.pipe-card .product{font-size:12px;color:var(--text-secondary);margin-top:2px;}
+.pipe-card .value{font-size:13px;font-weight:700;color:var(--teal-accent);margin-top:6px;}
 
-/* ── MODAL ── */
-.modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:500; display:none; align-items:center; justify-content:center; }
-.modal-overlay.open { display:flex; }
-.modal { background:var(--white); border-radius:var(--radius-lg); width:680px; max-width:96vw; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg); }
-.modal-header { padding:20px 24px; border-bottom:1px solid var(--gray-200); display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; background:var(--white); z-index:2; }
-.modal-header h3 { font-size:16px; font-weight:700; }
-.modal-body { padding:24px; }
-.modal-footer { padding:16px 24px; border-top:1px solid var(--gray-200); display:flex; gap:10px; justify-content:flex-end; }
-.close-btn { background:none; border:none; font-size:20px; cursor:pointer; color:var(--text-light); padding:4px; line-height:1; }
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--dark);color:var(--white);padding:14px 20px;border-radius:var(--radius);font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);z-index:9999;transform:translateY(80px);opacity:0;transition:.3s;display:flex;align-items:center;gap:10px;max-width:340px;}
+.toast.show{transform:translateY(0);opacity:1;}
 
-/* ── CHART PLACEHOLDER ── */
-.chart-area { background:var(--gray-50); border-radius:var(--radius-sm); height:200px; display:flex; align-items:flex-end; gap:8px; padding:16px 16px 0; overflow:hidden; }
-.bar { flex:1; border-radius:4px 4px 0 0; transition:.6s; min-width:12px; }
-.bar.teal { background:var(--teal-accent); }
-.bar.teal-light { background:var(--teal-light); }
-.bar.success { background:var(--success); }
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--radius-lg);width:680px;max-width:96vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.modal-header{padding:20px 24px;border-bottom:1px solid var(--gray-200);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--white);z-index:2;}
+.modal-header h3{font-size:16px;font-weight:700;}
+.modal-body{padding:24px;}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--gray-200);display:flex;gap:10px;justify-content:flex-end;}
+.close-btn{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text-light);padding:4px;line-height:1;}
 
-/* ── MISC ── */
-.page-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; }
-.page-header h1 { font-size:22px; font-weight:800; color:var(--text-main); }
-.page-header p { font-size:13px; color:var(--text-secondary); margin-top:3px; }
-.breadcrumb { font-size:12px; color:var(--text-light); margin-bottom:6px; }
-.breadcrumb span { color:var(--teal-accent); }
-.divider { height:1px; background:var(--gray-200); margin:20px 0; }
-.empty-state { text-align:center; padding:48px 24px; color:var(--text-light); }
-.empty-state .icon { font-size:48px; margin-bottom:12px; }
-.empty-state p { font-size:14px; }
-.avatar { width:32px; height:32px; border-radius:50%; background:var(--teal-pale); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--teal-dark); flex-shrink:0; }
-.progress-bar { height:6px; background:var(--gray-200); border-radius:3px; overflow:hidden; }
-.progress-fill { height:100%; border-radius:3px; background:var(--teal-accent); }
-.info-box { background:var(--teal-pale); border:1px solid var(--teal-light); border-radius:var(--radius-sm); padding:12px 16px; font-size:13px; color:var(--teal-dark); }
-.warning-box { background:#fff8e0; border:1px solid #fcd97a; border-radius:var(--radius-sm); padding:12px 16px; font-size:13px; color:#8a6200; }
-.actions-bar { display:flex; gap:8px; flex-wrap:wrap; }
-select option { padding:8px; }
-.commission-highlight { background:linear-gradient(135deg,var(--teal-pale),var(--white)); border:1px solid var(--teal-light); border-radius:var(--radius); padding:16px; }
-.tag { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:4px; font-size:11px; font-weight:600; background:var(--gray-100); color:var(--gray-500); }
+/* CHART */
+.chart-area{background:var(--gray-50);border-radius:var(--radius-sm);height:200px;display:flex;align-items:flex-end;gap:8px;padding:16px 16px 0;overflow:hidden;}
+.bar{flex:1;border-radius:4px 4px 0 0;transition:.6s;min-width:12px;}
+.bar.teal{background:var(--teal-accent);}
+.bar.teal-light{background:var(--teal-light);}
+
+/* MISC */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;}
+.page-header h1{font-size:22px;font-weight:800;}
+.page-header p{font-size:13px;color:var(--text-secondary);margin-top:3px;}
+.breadcrumb{font-size:12px;color:var(--text-light);margin-bottom:6px;}
+.breadcrumb span{color:var(--teal-accent);}
+.divider{height:1px;background:var(--gray-200);margin:20px 0;}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--teal-dark);flex-shrink:0;}
+.info-box{background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--teal-dark);}
+.warning-box{background:#fff8e0;border:1px solid #fcd97a;border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:#8a6200;}
+.danger-box{background:#fdeaea;border:1px solid #f5b5b5;border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:#8a2020;}
+.actions-bar{display:flex;gap:8px;flex-wrap:wrap;}
+.commission-highlight{background:linear-gradient(135deg,var(--teal-pale),var(--white));border:1px solid var(--teal-light);border-radius:var(--radius);padding:16px;}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;background:var(--gray-100);color:var(--gray-500);}
+
+/* ACCESS CONTROL VISIBILITY */
+.admin-only{display:none;}
+.vendedor-only{display:none;}
+[data-role="admin"] .admin-only{display:initial;}
+[data-role="admin"] .admin-only.flex-item{display:flex;}
+[data-role="vendedor_pf"] .vendedor-only,.vendedor-only-pj,[data-role="vendedor_pj"] .vendedor-only{display:initial;}
+.nav-item.hidden-nav{display:none !important;}
+
+/* STEP WIZARD */
+.wizard-steps{display:flex;gap:0;margin-bottom:24px;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--gray-200);}
+.wizard-step{flex:1;padding:12px;text-align:center;font-size:12px;font-weight:600;background:var(--gray-50);color:var(--text-light);cursor:pointer;transition:.2s;border-right:1px solid var(--gray-200);}
+.wizard-step:last-child{border-right:none;}
+.wizard-step.active{background:var(--teal-accent);color:var(--white);}
+.wizard-step.done{background:var(--teal-pale);color:var(--teal-dark);}
+.wizard-panel{display:none;}
+.wizard-panel.active{display:block;}
+
+/* PRODUCT CARD */
+.product-card{background:var(--white);border-radius:var(--radius);border:1px solid var(--gray-200);padding:20px;border-top:4px solid var(--teal-accent);}
+.product-card .net-badge{background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;}
+.product-card .net-badge .lbl{font-size:10px;color:var(--text-light);}
+.product-card .net-badge .val{font-size:15px;font-weight:800;color:var(--teal-accent);}
+
+/* ROLE INDICATOR */
+.role-indicator{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;margin-bottom:16px;}
+.role-indicator.admin{background:#f0e8ff;color:#6a3e9e;}
+.role-indicator.pf{background:var(--teal-pale);color:var(--teal-dark);}
+.role-indicator.pj{background:#e8f2f9;color:var(--info);}
 </style>
 </head>
 <body>
@@ -270,25 +247,22 @@ select option { padding:8px; }
     </div>
     <div class="form-group">
       <label id="login-label">CPF / CNPJ</label>
-      <input type="text" id="login-doc" placeholder="000.000.000-00" />
+      <input type="text" id="login-doc" placeholder="000.000.000-00">
     </div>
     <div class="form-group">
       <label>Senha</label>
-      <input type="password" id="login-pw" placeholder="••••••••" />
+      <input type="password" id="login-pw" placeholder="••••••••">
     </div>
     <div style="display:flex;justify-content:flex-end;margin-bottom:20px;">
       <a href="#" style="font-size:13px;color:var(--teal-accent);text-decoration:none;">Esqueci minha senha</a>
     </div>
     <button class="btn btn-primary btn-full" onclick="doLogin()">Entrar no Portal</button>
-    <div style="margin-top:16px;text-align:center;font-size:12px;color:var(--text-light);">
-      🔒 Conexão segura SSL · WeLife Saúde © 2025
-    </div>
+    <div style="margin-top:16px;text-align:center;font-size:12px;color:var(--text-light);">🔒 Conexão segura SSL · WeLife Saúde © 2025</div>
   </div>
 </div>
 
 <!-- APP -->
 <div id="app">
-
   <!-- SIDEBAR -->
   <nav class="sidebar">
     <div class="sidebar-logo">
@@ -297,63 +271,30 @@ select option { padding:8px; }
         <span class="sub">Saúde Portal</span>
       </div>
     </div>
-    <div class="sidebar-nav">
-      <div class="nav-item active" onclick="navigate('inicio',this)">
-        <span class="nav-icon">🏠</span> Início
-      </div>
+    <div class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-item active" onclick="navigate('inicio',this)"><span class="nav-icon">🏠</span> Início</div>
 
       <div class="nav-section">Comercial</div>
-      <div class="nav-item" onclick="navigate('produtos',this)">
-        <span class="nav-icon">📦</span> Produtos
-      </div>
-      <div class="nav-item" onclick="navigate('cotacoes',this)">
-        <span class="nav-icon">📋</span> Cotações
-        <span class="nav-badge" id="badge-cotacoes">7</span>
-      </div>
-      <div class="nav-item" onclick="navigate('propostas',this)">
-        <span class="nav-icon">📝</span> Propostas
-        <span class="nav-badge" id="badge-propostas">3</span>
-      </div>
-      <div class="nav-item" onclick="navigate('contratos',this)">
-        <span class="nav-icon">📄</span> Contratos
-      </div>
+      <div class="nav-item" id="nav-produtos" onclick="navigate('produtos',this)"><span class="nav-icon">📦</span> Produtos</div>
+      <div class="nav-item" onclick="navigate('cotacoes',this)"><span class="nav-icon">📋</span> Cotações <span class="nav-badge">7</span></div>
+      <div class="nav-item" onclick="navigate('propostas',this)"><span class="nav-icon">📝</span> Propostas <span class="nav-badge">3</span></div>
+      <div class="nav-item" onclick="navigate('contratos',this)"><span class="nav-icon">📄</span> Contratos</div>
 
       <div class="nav-section">Gestão</div>
-      <div class="nav-item" onclick="navigate('financeiro',this)">
-        <span class="nav-icon">💰</span> Financeiro
-      </div>
-      <div class="nav-item" onclick="navigate('producao',this)">
-        <span class="nav-icon">📊</span> Produção
-      </div>
-      <div class="nav-item" onclick="navigate('comissoes',this)">
-        <span class="nav-icon">🤝</span> Comissões
-      </div>
+      <div class="nav-item admin-nav" onclick="navigate('financeiro',this)"><span class="nav-icon">💰</span> Financeiro</div>
+      <div class="nav-item admin-nav" onclick="navigate('producao',this)"><span class="nav-icon">📊</span> Produção</div>
+      <div class="nav-item" onclick="navigate('comissoes',this)"><span class="nav-icon">🤝</span> Comissões</div>
 
       <div class="nav-section">Cadastros</div>
-      <div class="nav-item" onclick="navigate('usuarios',this)">
-        <span class="nav-icon">👥</span> Usuários
-      </div>
-      <div class="nav-item" onclick="navigate('vendedores',this)">
-        <span class="nav-icon">🧑‍💼</span> Vendedores
-      </div>
+      <div class="nav-item admin-nav" onclick="navigate('usuarios',this)"><span class="nav-icon">👥</span> Usuários</div>
+      <div class="nav-item admin-nav" onclick="navigate('vendedores',this)"><span class="nav-icon">🧑‍💼</span> Vendedores</div>
 
       <div class="nav-section">Suporte</div>
-      <div class="nav-item" onclick="navigate('material',this)">
-        <span class="nav-icon">📚</span> Material de Apoio
-      </div>
-      <div class="nav-item" onclick="navigate('atendimento',this)">
-        <span class="nav-icon">💬</span> Atendimento
-        <span class="nav-badge" id="badge-atend">2</span>
-      </div>
-      <div class="nav-item" onclick="navigate('clientes',this)">
-        <span class="nav-icon">🫂</span> CRM Clientes
-      </div>
-      <div class="nav-item" onclick="navigate('integracoes',this)">
-        <span class="nav-icon">🔗</span> Integrações
-      </div>
-      <div class="nav-item" onclick="navigate('configuracoes',this)">
-        <span class="nav-icon">⚙️</span> Configurações
-      </div>
+      <div class="nav-item" onclick="navigate('material',this)"><span class="nav-icon">📚</span> Material de Apoio</div>
+      <div class="nav-item" onclick="navigate('atendimento',this)"><span class="nav-icon">💬</span> Atendimento <span class="nav-badge">2</span></div>
+      <div class="nav-item admin-nav" onclick="navigate('clientes',this)"><span class="nav-icon">🫂</span> CRM Clientes</div>
+      <div class="nav-item admin-nav" onclick="navigate('integracoes',this)"><span class="nav-icon">🔗</span> Integrações</div>
+      <div class="nav-item admin-nav" onclick="navigate('configuracoes',this)"><span class="nav-icon">⚙️</span> Configurações</div>
     </div>
     <div class="sidebar-footer">
       <div class="user-avatar" id="sidebar-avatar">AD</div>
@@ -366,7 +307,7 @@ select option { padding:8px; }
 
   <!-- HEADER -->
   <header class="header">
-    <div class="header-title" id="header-title">Início</div>
+    <div class="header-title" id="header-title">Dashboard</div>
     <div class="header-search">
       <span class="search-icon">🔍</span>
       <input type="text" placeholder="Buscar clientes, contratos, propostas...">
@@ -378,16 +319,26 @@ select option { padding:8px; }
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="main">
+  <!-- ALERTS BAR -->
+  <div class="alerts-bar" id="alerts-bar">
+    <span style="font-size:11px;font-weight:700;color:var(--text-light);align-self:center;white-space:nowrap;">⚡ ALERTAS:</span>
+    <div class="alert-chip warn" onclick="navigate('contratos',null)">⚠️ 3 contratos vencendo em 30 dias</div>
+    <div class="alert-chip danger" onclick="navigate('financeiro',null)">❌ 5 pagamentos em atraso · R$ 1.240</div>
+    <div class="alert-chip info" onclick="navigate('vendedores',null)">📋 12 cadastros aguardando análise</div>
+    <div class="alert-chip warn" onclick="navigate('comissoes',null)" id="alert-comissoes">💸 R$ 24.6k em comissões a pagar</div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main main-with-alerts">
 
     <!-- ════ INÍCIO ════ -->
     <section class="section active" id="s-inicio">
       <div class="breadcrumb">Portal WeLife › <span>Início</span></div>
       <div class="page-header">
         <div>
-          <h1>Dashboard Geral</h1>
-          <p>Visão consolidada · Atualizado agora</p>
+          <div id="dash-role-badge"></div>
+          <h1 id="dash-title">Dashboard Geral</h1>
+          <p id="dash-subtitle">Visão consolidada · Atualizado agora</p>
         </div>
         <div class="actions-bar">
           <button class="btn btn-secondary btn-sm">📅 Abr 2025</button>
@@ -395,130 +346,96 @@ select option { padding:8px; }
         </div>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card c-teal">
-          <div class="stat-icon">📄</div>
-          <div class="stat-label">Contratos Ativos</div>
-          <div class="stat-value">1.284</div>
-          <div class="stat-delta up">↑ 12% vs mês anterior</div>
-        </div>
-        <div class="stat-card c-success">
-          <div class="stat-icon">💰</div>
-          <div class="stat-label">Receita Mensal</div>
-          <div class="stat-value">R$ 287k</div>
-          <div class="stat-delta up">↑ 8.4% crescimento</div>
-        </div>
-        <div class="stat-card c-warning">
-          <div class="stat-icon">📝</div>
-          <div class="stat-label">Propostas Pendentes</div>
-          <div class="stat-value">38</div>
-          <div class="stat-delta down">↓ 3 aguardando assinatura</div>
-        </div>
-        <div class="stat-card c-info">
-          <div class="stat-icon">🤝</div>
-          <div class="stat-label">Comissões a Pagar</div>
-          <div class="stat-value">R$ 24.6k</div>
-          <div class="stat-delta up">↑ 47 vendedores</div>
-        </div>
-      </div>
-
-      <div class="grid-21" style="margin-bottom:20px;">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <div class="card-title">Receita por Produto (últimos 6 meses)</div>
-              <div class="card-subtitle">Valores em R$ mil</div>
-            </div>
+      <!-- Admin stats -->
+      <div id="stats-admin">
+        <div class="stats-grid">
+          <div class="stat-card c-teal" onclick="navigate('contratos',null)" title="Ver contratos">
+            <div class="stat-icon">📄</div>
+            <div class="stat-label">Contratos Ativos</div>
+            <div class="stat-value" id="stat-contratos">1.284</div>
+            <div class="stat-delta up">↑ 12% vs mês anterior</div>
+            <div class="stat-nav-hint">→ Ver contratos</div>
           </div>
-          <div class="chart-area" id="chart-receita">
-            <div class="bar teal" style="height:60%"></div>
-            <div class="bar teal-light" style="height:45%"></div>
-            <div class="bar teal" style="height:75%"></div>
-            <div class="bar teal-light" style="height:55%"></div>
-            <div class="bar teal" style="height:90%"></div>
-            <div class="bar teal-light" style="height:70%"></div>
-            <div class="bar success" style="height:40%"></div>
-            <div class="bar success" style="height:55%"></div>
-            <div class="bar success" style="height:65%"></div>
-            <div class="bar success" style="height:50%"></div>
-            <div class="bar success" style="height:80%"></div>
-            <div class="bar success" style="height:95%"></div>
+          <div class="stat-card c-success" onclick="navigate('financeiro',null)" title="Ver receita mensal">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Receita Mensal</div>
+            <div class="stat-value" id="stat-receita">R$ 287k</div>
+            <div class="stat-delta up">↑ 8.4% crescimento</div>
+            <div class="stat-nav-hint">→ Relatório financeiro</div>
           </div>
-          <div style="display:flex;gap:16px;margin-top:12px;font-size:12px;">
-            <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--teal-accent);display:inline-block;"></span>Saúde Protegida</span>
-            <span style="display:flex;align-items:center;gap:6px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--success);display:inline-block;"></span>Outros produtos</span>
+          <div class="stat-card c-warning" onclick="navigate('propostas',null)" title="Ver propostas pendentes">
+            <div class="stat-icon">📝</div>
+            <div class="stat-label">Propostas Pendentes</div>
+            <div class="stat-value" id="stat-propostas">38</div>
+            <div class="stat-delta down">↓ 3 aguardando assinatura</div>
+            <div class="stat-nav-hint">→ Ver propostas</div>
           </div>
-        </div>
-        <div class="card">
-          <div class="card-header"><div class="card-title">Vendas por Canal</div></div>
-          <div style="padding:8px 0;">
-            <div style="margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Corretores PJ</span><strong>42%</strong></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:42%;background:var(--teal-accent);"></div></div>
-            </div>
-            <div style="margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Vendedores PF</span><strong>31%</strong></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:31%;background:var(--info);"></div></div>
-            </div>
-            <div style="margin-bottom:16px;">
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Sindicatos/Assoc.</span><strong>18%</strong></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:18%;background:var(--success);"></div></div>
-            </div>
-            <div>
-              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span>Direto Web</span><strong>9%</strong></div>
-              <div class="progress-bar"><div class="progress-fill" style="width:9%;background:var(--warning);"></div></div>
-            </div>
-          </div>
-          <div class="divider"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <div style="text-align:center;padding:8px;background:var(--gray-50);border-radius:var(--radius-sm);">
-              <div style="font-size:18px;font-weight:800;color:var(--teal-accent);">312</div>
-              <div style="font-size:11px;color:var(--text-light);">Vendedores ativos</div>
-            </div>
-            <div style="text-align:center;padding:8px;background:var(--gray-50);border-radius:var(--radius-sm);">
-              <div style="font-size:18px;font-weight:800;color:var(--success);">94%</div>
-              <div style="font-size:11px;color:var(--text-light);">Retenção</div>
-            </div>
+          <div class="stat-card c-info" onclick="navigate('comissoes',null)" title="Ver comissões a pagar">
+            <div class="stat-icon">🤝</div>
+            <div class="stat-label">Comissões a Pagar</div>
+            <div class="stat-value" id="stat-comissoes">R$ 24.6k</div>
+            <div class="stat-delta up">↑ 47 vendedores</div>
+            <div class="stat-nav-hint">→ Ver por vendedor</div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Últimas Propostas</div>
-            <button class="btn btn-secondary btn-sm" onclick="navigate('propostas',null)">Ver todas</button>
+      <!-- Vendedor PF/PJ stats -->
+      <div id="stats-vendedor" style="display:none;">
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card c-teal" onclick="navigate('contratos',null)">
+            <div class="stat-icon">📄</div>
+            <div class="stat-label">Meus Contratos</div>
+            <div class="stat-value" id="stat-v-contratos">34</div>
+            <div class="stat-delta up">↑ 4 este mês</div>
+            <div class="stat-nav-hint">→ Ver meus contratos</div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Cliente</th><th>Produto</th><th>Valor</th><th>Status</th></tr></thead>
-              <tbody>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">MR</div>Maria R.</div></td><td>Saúde Protegida</td><td>R$ 89,90</td><td><span class="badge badge-warning">Pendente</span></td></tr>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">JS</div>João S.</div></td><td>Odonto</td><td>R$ 34,90</td><td><span class="badge badge-success">Aprovada</span></td></tr>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">AP</div>Ana P.</div></td><td>Seguro Vida</td><td>R$ 129,90</td><td><span class="badge badge-info">Em análise</span></td></tr>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CF</div>Carlos F.</div></td><td>Seg. Residencial</td><td>R$ 67,00</td><td><span class="badge badge-success">Aprovada</span></td></tr>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">LM</div>Lucia M.</div></td><td>Saúde Protegida</td><td>R$ 89,90</td><td><span class="badge badge-danger">Recusada</span></td></tr>
-              </tbody>
-            </table>
+          <div class="stat-card c-success" onclick="navigate('cotacoes',null)">
+            <div class="stat-icon">📋</div>
+            <div class="stat-label">Minhas Cotações</div>
+            <div class="stat-value">14</div>
+            <div class="stat-delta up">↑ 3 hoje</div>
+            <div class="stat-nav-hint">→ Ver cotações</div>
+          </div>
+          <div class="stat-card c-info" onclick="navigate('comissoes',null)">
+            <div class="stat-icon">🤝</div>
+            <div class="stat-label">Minhas Comissões</div>
+            <div class="stat-value" id="stat-v-comissoes">R$ 4.2k</div>
+            <div class="stat-delta up">↑ Abril 2025</div>
+            <div class="stat-nav-hint">→ Ver extrato</div>
           </div>
         </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">Top Vendedores do Mês</div>
-            <span class="badge badge-teal">Abril 2025</span>
+      </div>
+
+      <!-- Admin charts -->
+      <div id="charts-admin">
+        <div class="grid-21" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Receita por Produto (6 meses)</div><div class="card-subtitle">Valores em R$ mil</div></div>
+            </div>
+            <div class="chart-area">
+              <div class="bar teal" style="height:55%"></div><div class="bar teal-light" style="height:62%"></div>
+              <div class="bar teal" style="height:70%"></div><div class="bar teal-light" style="height:65%"></div>
+              <div class="bar teal" style="height:82%"></div><div class="bar teal-light" style="height:91%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-around;margin-top:8px;font-size:11px;color:var(--text-light);">
+              <span>Nov</span><span>Dez</span><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span>
+            </div>
           </div>
-          <div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">🏆 Top Vendedores</div></div>
             <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100);">
-              <div style="font-size:20px;font-weight:800;color:var(--warning);width:28px;">1</div>
-              <div class="avatar" style="background:#fff4e0;color:var(--warning);">RS</div>
-              <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Roberto S. (PF)</div><div style="font-size:11px;color:var(--text-light);">34 contratos</div></div>
-              <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 3.820</div>
+              <div style="font-size:20px;font-weight:800;color:#f4a524;width:28px;">1</div>
+              <div class="avatar" style="background:var(--teal-accent);color:white;">CS</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Corretora Silva (PJ)</div><div style="font-size:11px;color:var(--text-light);">28 contratos</div></div>
+              <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 3.800</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100);">
               <div style="font-size:20px;font-weight:800;color:var(--gray-400);width:28px;">2</div>
-              <div class="avatar" style="background:var(--teal-pale);color:var(--teal-dark);">CS</div>
-              <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Corretora Silva (PJ)</div><div style="font-size:11px;color:var(--text-light);">28 contratos</div></div>
-              <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 2.940</div>
+              <div class="avatar">RS</div>
+              <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Roberto Silva (PF)</div><div style="font-size:11px;color:var(--text-light);">34 contratos</div></div>
+              <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 2.900</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--gray-100);">
               <div style="font-size:20px;font-weight:800;color:var(--teal-light);width:28px;">3</div>
@@ -526,132 +443,50 @@ select option { padding:8px; }
               <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Patricia A. (PF)</div><div style="font-size:11px;color:var(--text-light);">21 contratos</div></div>
               <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 2.100</div>
             </div>
-            <div style="display:flex;align-items:center;gap:12px;padding:10px 0;">
-              <div style="font-size:20px;font-weight:800;color:var(--gray-300);width:28px;">4</div>
-              <div class="avatar" style="background:#e8f5f0;color:var(--success);">ST</div>
-              <div style="flex:1;"><div style="font-size:13px;font-weight:700;">Sind. Trabalhadores</div><div style="font-size:11px;color:var(--text-light);">19 contratos</div></div>
-              <div style="font-size:13px;font-weight:700;color:var(--success);">R$ 1.540</div>
-            </div>
           </div>
         </div>
       </div>
 
-      <div style="margin-top:20px;" class="card">
-        <div class="card-header">
-          <div class="card-title">Alertas & Ações Pendentes</div>
-        </div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-          <div style="background:#fff8e0;border:1px solid #fcd97a;border-radius:var(--radius-sm);padding:14px;">
-            <div style="font-size:16px;margin-bottom:6px;">⚠️</div>
-            <div style="font-size:13px;font-weight:700;color:#8a6200;">3 contratos vencendo</div>
-            <div style="font-size:12px;color:#a07820;margin-top:3px;">Nos próximos 30 dias</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px;font-size:12px;">Ver contratos</button>
-          </div>
-          <div style="background:#fdeaea;border:1px solid #f5b5b5;border-radius:var(--radius-sm);padding:14px;">
-            <div style="font-size:16px;margin-bottom:6px;">❌</div>
-            <div style="font-size:13px;font-weight:700;color:#8a2020;">5 pagamentos em atraso</div>
-            <div style="font-size:12px;color:#a03030;margin-top:3px;">Total: R$ 1.240,00</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px;font-size:12px;">Cobranças</button>
-          </div>
-          <div style="background:var(--teal-pale);border:1px solid var(--teal-light);border-radius:var(--radius-sm);padding:14px;">
-            <div style="font-size:16px;margin-bottom:6px;">📋</div>
-            <div style="font-size:13px;font-weight:700;color:var(--teal-dark);">12 cadastros pendentes</div>
-            <div style="font-size:12px;color:var(--teal);margin-top:3px;">Aguardando análise documental</div>
-            <button class="btn btn-secondary btn-sm" style="margin-top:10px;font-size:12px;">Analisar</button>
-          </div>
+      <!-- Vendedor products -->
+      <div id="vendedor-produtos-dash" style="display:none;margin-bottom:20px;">
+        <div class="card">
+          <div class="card-header"><div class="card-title">📦 Meus Produtos Disponíveis</div></div>
+          <div id="vendedor-prod-list"></div>
         </div>
       </div>
+
     </section>
 
     <!-- ════ PRODUTOS ════ -->
     <section class="section" id="s-produtos">
       <div class="page-header">
-        <div><h1>Produtos</h1><p>Gestão de produtos, preços e tabelas de comissão</p></div>
-        <button class="btn btn-primary" onclick="openModal('modal-produto')">+ Novo Produto</button>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
-        <div class="card" style="border-top:4px solid var(--teal-accent);">
-          <div style="font-size:28px;margin-bottom:8px;">🏥</div>
-          <div style="font-size:15px;font-weight:800;">Saúde Protegida</div>
-          <div style="font-size:12px;color:var(--text-light);margin:4px 0 12px;">Telemedicina 24h · Plano Família</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Net</div>
-              <div style="font-size:15px;font-weight:800;color:var(--teal-accent);">R$62</div>
-            </div>
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Tabela</div>
-              <div style="font-size:15px;font-weight:800;">R$89,90</div>
-            </div>
-          </div>
-          <div class="commission-highlight" style="font-size:12px;">
-            <strong>Comissão máx: até 31%</strong> sobre o spread
-          </div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <button class="btn btn-secondary btn-sm" onclick="openModal('modal-produto')">✏️ Editar</button>
-            <button class="btn btn-secondary btn-sm">📊 Tabelas</button>
-          </div>
-        </div>
-        <div class="card" style="border-top:4px solid var(--info);">
-          <div style="font-size:28px;margin-bottom:8px;">🦷</div>
-          <div style="font-size:15px;font-weight:800;">Odonto</div>
-          <div style="font-size:12px;color:var(--text-light);margin:4px 0 12px;">Plano Odontológico Individual</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Net</div>
-              <div style="font-size:15px;font-weight:800;color:var(--info);">R$22</div>
-            </div>
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Tabela</div>
-              <div style="font-size:15px;font-weight:800;">R$34,90</div>
-            </div>
-          </div>
-          <div class="commission-highlight" style="font-size:12px;"><strong>Comissão máx: até 37%</strong> sobre o spread</div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <button class="btn btn-secondary btn-sm" onclick="openModal('modal-produto')">✏️ Editar</button>
-            <button class="btn btn-secondary btn-sm">📊 Tabelas</button>
-          </div>
-        </div>
-        <div class="card" style="border-top:4px solid var(--success);">
-          <div style="font-size:28px;margin-bottom:8px;">🛡️</div>
-          <div style="font-size:15px;font-weight:800;">Seguro de Vida</div>
-          <div style="font-size:12px;color:var(--text-light);margin:4px 0 12px;">Individual · Morte e invalidez</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Net</div>
-              <div style="font-size:15px;font-weight:800;color:var(--success);">R$85</div>
-            </div>
-            <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
-              <div style="font-size:10px;color:var(--text-light);">Preço Tabela</div>
-              <div style="font-size:15px;font-weight:800;">R$129,90</div>
-            </div>
-          </div>
-          <div class="commission-highlight" style="font-size:12px;"><strong>Comissão máx: até 35%</strong> sobre o spread</div>
-          <div style="display:flex;gap:8px;margin-top:12px;">
-            <button class="btn btn-secondary btn-sm" onclick="openModal('modal-produto')">✏️ Editar</button>
-            <button class="btn btn-secondary btn-sm">📊 Tabelas</button>
-          </div>
+        <div><h1>Produtos</h1><p id="produtos-subtitle">Gestão global de produtos, preços e tabelas de comissão</p></div>
+        <div class="actions-bar">
+          <button class="btn btn-primary admin-btn" onclick="openModal('modal-produto')" id="btn-novo-produto">+ Novo Produto</button>
         </div>
       </div>
 
-      <div class="card">
+      <!-- Aviso para vendedor -->
+      <div id="vendedor-produtos-aviso" style="display:none;margin-bottom:20px;">
+        <div class="info-box">
+          ℹ️ Os produtos abaixo são os que estão liberados para você comercializar. Os preços net e os limites de comissão são definidos pelo administrador WeLife.
+        </div>
+      </div>
+
+      <div id="produtos-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;"></div>
+
+      <div class="card" id="tabelas-card">
         <div class="card-header">
           <div class="card-title">Tabela de Preços por Tipo de Vendedor</div>
-          <button class="btn btn-primary btn-sm">+ Nova Tabela</button>
+          <button class="btn btn-primary btn-sm admin-btn" onclick="openModal('modal-nova-tabela')" id="btn-nova-tabela">+ Nova Tabela</button>
         </div>
         <div class="info-box" style="margin-bottom:16px;">
           💡 O <strong>Preço Net</strong> é o custo mínimo do produto. A diferença entre o preço Net e o preço cobrado ao cliente define a comissão do vendedor. Quanto maior o preço cobrado, maior a comissão.
         </div>
         <div class="table-wrap">
-          <table>
-            <thead><tr><th>Produto</th><th>Tipo Vendedor</th><th>Preço Net</th><th>Preço Mín. Venda</th><th>Preço Máx. Venda</th><th>Comissão Mín.</th><th>Comissão Máx.</th><th>Ações</th></tr></thead>
-            <tbody>
-              <tr><td>Saúde Protegida</td><td><span class="badge badge-teal">Corretor PJ</span></td><td>R$ 62,00</td><td>R$ 75,00</td><td>R$ 99,90</td><td>19%</td><td>38%</td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td>Saúde Protegida</td><td><span class="badge badge-info">Vendedor PF</span></td><td>R$ 62,00</td><td>R$ 79,90</td><td>R$ 99,90</td><td>22%</td><td>38%</td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td>Saúde Protegida</td><td><span class="badge badge-success">Sindicato</span></td><td>R$ 62,00</td><td>R$ 72,00</td><td>R$ 89,90</td><td>14%</td><td>31%</td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td>Odonto</td><td><span class="badge badge-teal">Corretor PJ</span></td><td>R$ 22,00</td><td>R$ 29,90</td><td>R$ 44,90</td><td>26%</td><td>51%</td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td>Seguro de Vida</td><td><span class="badge badge-teal">Corretor PJ</span></td><td>R$ 85,00</td><td>R$ 99,90</td><td>R$ 149,90</td><td>15%</td><td>43%</td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-            </tbody>
+          <table id="tabelas-table">
+            <thead><tr><th>Produto</th><th>Vendedor Autorizado</th><th>Preço Net</th><th>Preço Mín. Venda</th><th>Preço Máx. Venda</th><th>Comissão Mín.</th><th>Comissão Máx.</th><th>Ações</th></tr></thead>
+            <tbody id="tabelas-tbody"></tbody>
           </table>
         </div>
       </div>
@@ -660,7 +495,7 @@ select option { padding:8px; }
     <!-- ════ COTAÇÕES ════ -->
     <section class="section" id="s-cotacoes">
       <div class="page-header">
-        <div><h1>Cotações</h1><p>Simulação e geração de cotações para clientes</p></div>
+        <div><h1>Cotações</h1><p id="cotacoes-subtitle">Simulação e geração de cotações para clientes</p></div>
         <button class="btn btn-primary" onclick="openModal('modal-cotacao')">+ Nova Cotação</button>
       </div>
       <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
@@ -673,58 +508,15 @@ select option { padding:8px; }
         <div class="card-header">
           <div class="card-title">Cotações Recentes</div>
           <div class="actions-bar">
-            <select style="padding:7px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:13px;outline:none;">
-              <option>Todos os produtos</option>
-              <option>Saúde Protegida</option>
-              <option>Odonto</option>
-              <option>Seguro Vida</option>
-            </select>
             <button class="btn btn-secondary btn-sm">📥 Exportar</button>
           </div>
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#</th><th>Cliente</th><th>Produto</th><th>Vidas</th><th>Preço Net</th><th>Preço Cotado</th><th>% Comissão</th><th>Vendedor</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><strong>#COT-001</strong></td>
-                <td>Maria Rodrigues</td>
-                <td>Saúde Protegida</td>
-                <td>3</td>
-                <td>R$ 186,00</td>
-                <td>R$ 269,70</td>
-                <td><span class="badge badge-success">31%</span></td>
-                <td>Roberto S.</td>
-                <td>02/04/25</td>
-                <td><span class="badge badge-warning">Pendente</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="openModal('modal-cotacao')">Ver</button></td>
-              </tr>
-              <tr>
-                <td><strong>#COT-002</strong></td>
-                <td>João da Silva</td>
-                <td>Odonto</td>
-                <td>1</td>
-                <td>R$ 22,00</td>
-                <td>R$ 34,90</td>
-                <td><span class="badge badge-success">37%</span></td>
-                <td>Corretora Silva</td>
-                <td>01/04/25</td>
-                <td><span class="badge badge-teal">Proposta gerada</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="openModal('modal-cotacao')">Ver</button></td>
-              </tr>
-              <tr>
-                <td><strong>#COT-003</strong></td>
-                <td>Ana Paula Costa</td>
-                <td>Seguro Vida</td>
-                <td>1</td>
-                <td>R$ 85,00</td>
-                <td>R$ 129,90</td>
-                <td><span class="badge badge-success">35%</span></td>
-                <td>Patricia A.</td>
-                <td>31/03/25</td>
-                <td><span class="badge badge-info">Em análise</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="openModal('modal-cotacao')">Ver</button></td>
-              </tr>
+            <thead><tr><th>#</th><th>Cliente</th><th>Produto</th><th>Vidas</th><th>Preço Net</th><th>Preço Cotado</th><th>% Comissão</th><th id="th-vendedor-cot" class="admin-th">Vendedor</th><th>Data</th><th>Status</th><th>Ações</th></tr></thead>
+            <tbody id="cotacoes-tbody">
+              <tr><td><strong>#COT-001</strong></td><td>Maria Rodrigues</td><td>Saúde Protegida</td><td>3</td><td>R$ 186,00</td><td>R$ 269,70</td><td><span class="badge badge-success">31%</span></td><td class="admin-td">Roberto S.</td><td>02/04/25</td><td><span class="badge badge-warning">Pendente</span></td><td><button class="btn btn-primary btn-sm" onclick="openModal('modal-cotacao')">Ver</button></td></tr>
+              <tr><td><strong>#COT-002</strong></td><td>João da Silva</td><td>Odonto</td><td>1</td><td>R$ 22,00</td><td>R$ 34,90</td><td><span class="badge badge-success">37%</span></td><td class="admin-td">Corretora Silva</td><td>01/04/25</td><td><span class="badge badge-teal">Proposta gerada</span></td><td><button class="btn btn-primary btn-sm" onclick="openModal('modal-cotacao')">Ver</button></td></tr>
             </tbody>
           </table>
         </div>
@@ -734,7 +526,7 @@ select option { padding:8px; }
     <!-- ════ PROPOSTAS ════ -->
     <section class="section" id="s-propostas">
       <div class="page-header">
-        <div><h1>Propostas</h1><p>Geração e acompanhamento de propostas com integração Asaas</p></div>
+        <div><h1>Propostas</h1><p id="propostas-subtitle">Geração e acompanhamento de propostas</p></div>
         <button class="btn btn-primary" onclick="openModal('modal-proposta')">+ Nova Proposta</button>
       </div>
       <div class="card" style="margin-bottom:20px;">
@@ -748,7 +540,6 @@ select option { padding:8px; }
           <div class="pipe-col">
             <div class="pipe-header"><span>Aguard. Assinatura</span><span class="badge badge-warning">3</span></div>
             <div class="pipe-card"><div class="client">Pedro Alves</div><div class="product">Seg. Residencial · 1 imóvel</div><div class="value">R$ 67,00</div></div>
-            <div class="pipe-card"><div class="client">Fernanda Lima</div><div class="product">Seg. Celular · 1 aparelho</div><div class="value">R$ 24,90</div></div>
           </div>
           <div class="pipe-col">
             <div class="pipe-header"><span>Pagamento Pendente</span><span class="badge badge-info">2</span></div>
@@ -757,7 +548,6 @@ select option { padding:8px; }
           <div class="pipe-col">
             <div class="pipe-header"><span>Contrato Gerado</span><span class="badge badge-success">8</span></div>
             <div class="pipe-card"><div class="client">Empresa ABC Ltda.</div><div class="product">Saúde Coletiva · 12 vidas</div><div class="value">R$ 1.078,80</div></div>
-            <div class="pipe-card"><div class="client">Marcos Oliveira</div><div class="product">Saúde + Odonto</div><div class="value">R$ 124,80</div></div>
           </div>
         </div>
       </div>
@@ -770,36 +560,14 @@ select option { padding:8px; }
           </div>
         </div>
         <div class="warning-box" style="margin-bottom:16px;">
-          ⚡ Propostas aprovadas são enviadas automaticamente ao <strong>Asaas</strong> para cobrança. O cliente recebe confirmação via <strong>WhatsApp</strong> com link de pagamento.
+          ⚡ Propostas aprovadas são enviadas automaticamente ao <strong>Asaas</strong> para cobrança. O cliente recebe confirmação via <strong>WhatsApp</strong>.
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#Proposta</th><th>Cliente</th><th>CPF/CNPJ</th><th>Produto</th><th>Valor</th><th>% Comissão</th><th>Vendedor</th><th>Canal</th><th>Status Pagto.</th><th>Ações</th></tr></thead>
+            <thead><tr><th>#Proposta</th><th>Cliente</th><th>CPF/CNPJ</th><th>Produto</th><th>Valor</th><th>% Comissão</th><th class="admin-th">Vendedor</th><th>Status Pagto.</th><th>Ações</th></tr></thead>
             <tbody>
-              <tr>
-                <td><strong>#PROP-0042</strong></td>
-                <td>Maria R. da Silva</td>
-                <td>123.456.789-00</td>
-                <td>Saúde Protegida</td>
-                <td>R$ 89,90</td>
-                <td><strong style="color:var(--success);">31%</strong></td>
-                <td>Roberto S.</td>
-                <td><span class="badge badge-teal">Corretor</span></td>
-                <td><span class="badge badge-warning">Aguard. Pag.</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="openModal('modal-proposta')">Abrir</button></td>
-              </tr>
-              <tr>
-                <td><strong>#PROP-0041</strong></td>
-                <td>João da Silva</td>
-                <td>987.654.321-00</td>
-                <td>Odonto</td>
-                <td>R$ 34,90</td>
-                <td><strong style="color:var(--success);">37%</strong></td>
-                <td>Corretora Silva</td>
-                <td><span class="badge badge-teal">Corretor</span></td>
-                <td><span class="badge badge-success">Pago</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="openModal('modal-proposta')">Abrir</button></td>
-              </tr>
+              <tr><td><strong>#PROP-0042</strong></td><td>Maria R. da Silva</td><td>123.456.789-00</td><td>Saúde Protegida</td><td>R$ 89,90</td><td><strong style="color:var(--success);">31%</strong></td><td class="admin-td">Roberto S.</td><td><span class="badge badge-warning">Aguard. Pag.</span></td><td><button class="btn btn-primary btn-sm" onclick="openModal('modal-proposta')">Abrir</button></td></tr>
+              <tr><td><strong>#PROP-0041</strong></td><td>João da Silva</td><td>987.654.321-00</td><td>Odonto</td><td>R$ 34,90</td><td><strong style="color:var(--success);">37%</strong></td><td class="admin-td">Corretora Silva</td><td><span class="badge badge-success">Pago</span></td><td><button class="btn btn-primary btn-sm" onclick="openModal('modal-proposta')">Abrir</button></td></tr>
             </tbody>
           </table>
         </div>
@@ -809,17 +577,18 @@ select option { padding:8px; }
     <!-- ════ CONTRATOS ════ -->
     <section class="section" id="s-contratos">
       <div class="page-header">
-        <div><h1>Contratos</h1><p>Gestão de contratos ativos, renovações e cancelamentos</p></div>
+        <div><h1>Contratos</h1><p id="contratos-subtitle">Gestão de contratos ativos, renovações e cancelamentos</p></div>
         <button class="btn btn-secondary">📥 Exportar</button>
       </div>
       <div class="stats-grid">
-        <div class="stat-card c-success"><div class="stat-icon">✅</div><div class="stat-label">Ativos</div><div class="stat-value">1.284</div></div>
+        <div class="stat-card c-success"><div class="stat-icon">✅</div><div class="stat-label">Ativos</div><div class="stat-value" id="c-ativos">1.284</div></div>
         <div class="stat-card c-warning"><div class="stat-icon">🔄</div><div class="stat-label">Renovação em 30d</div><div class="stat-value">38</div></div>
         <div class="stat-card c-danger"><div class="stat-icon">❌</div><div class="stat-label">Cancelados (mês)</div><div class="stat-value">12</div></div>
-        <div class="stat-card c-teal"><div class="stat-icon">💵</div><div class="stat-label">Receita Recorrente</div><div class="stat-value">R$ 287k</div></div>
+        <div class="stat-card c-teal"><div class="stat-icon">💵</div><div class="stat-label">Receita Recorrente</div><div class="stat-value" id="c-receita">R$ 287k</div></div>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Contratos Ativos</div>
+        <div class="card-header">
+          <div class="card-title">Contratos Ativos</div>
           <div class="actions-bar">
             <input type="text" placeholder="Buscar por cliente ou contrato..." style="padding:7px 12px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);font-family:'Nunito',sans-serif;font-size:13px;outline:none;width:260px;">
             <button class="btn btn-secondary btn-sm">Filtros</button>
@@ -827,21 +596,21 @@ select option { padding:8px; }
         </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>#Contrato</th><th>Cliente</th><th>Produto</th><th>Vidas</th><th>Valor Mensal</th><th>Vendedor</th><th>Início</th><th>Renovação</th><th>Status</th><th>Ações</th></tr></thead>
+            <thead><tr><th>#Contrato</th><th>Cliente</th><th>Produto</th><th>Vidas</th><th>Valor Mensal</th><th class="admin-th">Vendedor</th><th>Início</th><th>Renovação</th><th>Status</th><th>Ações</th></tr></thead>
             <tbody>
-              <tr><td><strong>#CONT-1001</strong></td><td>Maria R. da Silva</td><td>Saúde Protegida</td><td>3</td><td>R$ 269,70</td><td>Roberto S.</td><td>01/01/25</td><td>01/01/26</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
-              <tr><td><strong>#CONT-1002</strong></td><td>Empresa XYZ</td><td>Saúde Coletiva</td><td>12</td><td>R$ 1.078,80</td><td>Corretora Silva</td><td>15/02/25</td><td>15/02/26</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
-              <tr><td><strong>#CONT-1003</strong></td><td>João da Silva</td><td>Odonto</td><td>1</td><td>R$ 34,90</td><td>Patricia A.</td><td>10/03/25</td><td>10/03/26</td><td><span class="badge badge-warning">Renovar</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
+              <tr><td><strong>#CONT-1001</strong></td><td>Maria R. da Silva</td><td>Saúde Protegida</td><td>3</td><td>R$ 269,70</td><td class="admin-td">Roberto S.</td><td>01/01/25</td><td>01/01/26</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
+              <tr><td><strong>#CONT-1002</strong></td><td>Empresa XYZ</td><td>Saúde Coletiva</td><td>12</td><td>R$ 1.078,80</td><td class="admin-td">Corretora Silva</td><td>15/02/25</td><td>15/02/26</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
+              <tr><td><strong>#CONT-1003</strong></td><td>João da Silva</td><td>Odonto</td><td>1</td><td>R$ 34,90</td><td class="admin-td">Patricia A.</td><td>10/03/25</td><td>10/03/26</td><td><span class="badge badge-warning">Renovar</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ════ FINANCEIRO ════ -->
+    <!-- ════ FINANCEIRO (admin only) ════ -->
     <section class="section" id="s-financeiro">
       <div class="page-header">
-        <div><h1>Financeiro</h1><p>Receitas, pagamentos e fluxo de caixa</p></div>
+        <div><h1>Financeiro</h1><p>Receitas, pagamentos e fluxo de caixa · Receita Mensal detalhada</p></div>
         <button class="btn btn-primary btn-sm">📊 Relatório Financeiro</button>
       </div>
       <div class="stats-grid">
@@ -849,6 +618,20 @@ select option { padding:8px; }
         <div class="stat-card c-warning"><div class="stat-icon">⏳</div><div class="stat-label">Aguardando Pag.</div><div class="stat-value">R$ 44k</div><div class="stat-delta">18 boletos abertos</div></div>
         <div class="stat-card c-danger"><div class="stat-icon">❌</div><div class="stat-label">Inadimplência</div><div class="stat-value">R$ 8,2k</div><div class="stat-delta down">↑ 2.8% da base</div></div>
         <div class="stat-card c-info"><div class="stat-icon">💸</div><div class="stat-label">Comissões a Pagar</div><div class="stat-value">R$ 24,6k</div><div class="stat-delta">47 vendedores</div></div>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-header"><div class="card-title">Receita Mensal — Abril 2025</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produto</th><th>Contratos</th><th>Valor Bruto</th><th>Comissões</th><th>Receita Líquida</th></tr></thead>
+            <tbody>
+              <tr><td>Saúde Protegida</td><td>842</td><td>R$ 158.420,00</td><td><span style="color:var(--danger);">R$ 42.180,00</span></td><td><strong style="color:var(--success);">R$ 116.240,00</strong></td></tr>
+              <tr><td>Odonto</td><td>310</td><td>R$ 68.190,00</td><td><span style="color:var(--danger);">R$ 18.920,00</span></td><td><strong style="color:var(--success);">R$ 49.270,00</strong></td></tr>
+              <tr><td>Seguro de Vida</td><td>132</td><td>R$ 60.970,00</td><td><span style="color:var(--danger);">R$ 15.410,00</span></td><td><strong style="color:var(--success);">R$ 45.560,00</strong></td></tr>
+              <tr style="background:var(--gray-50);"><td><strong>Total</strong></td><td><strong>1.284</strong></td><td><strong>R$ 287.580,00</strong></td><td><strong style="color:var(--danger);">R$ 76.510,00</strong></td><td><strong style="color:var(--success);">R$ 211.070,00</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
       <div class="grid-2">
         <div class="card">
@@ -877,15 +660,89 @@ select option { padding:8px; }
               <div style="font-size:11px;color:var(--text-light);">Aguard. pagamento</div>
             </div>
           </div>
-          <div class="info-box" style="font-size:12px;margin-bottom:12px;">
-            🔗 Conectado ao Asaas · Última sincronização: há 5 min
-          </div>
+          <div class="info-box" style="font-size:12px;margin-bottom:12px;">🔗 Conectado ao Asaas · Última sincronização: há 5 min</div>
           <button class="btn btn-secondary btn-sm" style="width:100%;">⚙️ Configurar Asaas</button>
         </div>
       </div>
     </section>
 
-    <!-- ════ PRODUÇÃO ════ -->
+    <!-- ════ COMISSÕES ════ -->
+    <section class="section" id="s-comissoes">
+      <div class="page-header">
+        <div><h1>Comissões</h1><p id="comissoes-subtitle">Extrato e pagamento de comissões</p></div>
+        <div class="actions-bar">
+          <button class="btn btn-secondary btn-sm">📥 Exportar</button>
+          <button class="btn btn-success btn-sm admin-btn">✅ Pagar Selecionados</button>
+        </div>
+      </div>
+
+      <!-- Admin: comissões por vendedor -->
+      <div id="comissoes-admin" style="display:none;">
+        <div class="stats-grid">
+          <div class="stat-card c-info"><div class="stat-label">Total a Pagar</div><div class="stat-value">R$ 24.6k</div></div>
+          <div class="stat-card c-warning"><div class="stat-label">Pendentes</div><div class="stat-value">47</div></div>
+          <div class="stat-card c-success"><div class="stat-label">Pagas (mês)</div><div class="stat-value">R$ 18.2k</div></div>
+          <div class="stat-card c-teal"><div class="stat-label">Vendedores Ativos</div><div class="stat-value">52</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Comissões a Pagar por Vendedor</div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Vendedor</th><th>Tipo</th><th>Contratos</th><th>Valor Bruto Gerado</th><th>Spread Total</th><th>% Médio</th><th>Comissão a Pagar</th><th>Status</th><th>Ação</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td>
+                  <td><span class="badge badge-teal">PF</span></td><td>34</td><td>R$ 42.100</td><td>R$ 9.800</td><td>23%</td>
+                  <td><strong style="color:var(--success);">R$ 4.200</strong></td>
+                  <td><span class="badge badge-warning">Pendente</span></td>
+                  <td><button class="btn btn-success btn-sm">Pagar via PIX</button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva</div></td>
+                  <td><span class="badge badge-info">PJ</span></td><td>28</td><td>R$ 38.600</td><td>R$ 11.400</td><td>29%</td>
+                  <td><strong style="color:var(--success);">R$ 5.800</strong></td>
+                  <td><span class="badge badge-warning">Pendente</span></td>
+                  <td><button class="btn btn-success btn-sm">Pagar via PIX</button></td>
+                </tr>
+                <tr>
+                  <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td>
+                  <td><span class="badge badge-teal">PF</span></td><td>21</td><td>R$ 28.900</td><td>R$ 7.200</td><td>25%</td>
+                  <td><strong style="color:var(--success);">R$ 3.100</strong></td>
+                  <td><span class="badge badge-success">Pago</span></td>
+                  <td><button class="btn btn-secondary btn-sm">Ver comprovante</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vendedor: seu extrato -->
+      <div id="comissoes-vendedor" style="display:none;">
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="stat-card c-success"><div class="stat-label">Comissão Abril 2025</div><div class="stat-value">R$ 4.2k</div></div>
+          <div class="stat-card c-info"><div class="stat-label">Acumulado 2025</div><div class="stat-value">R$ 18.4k</div></div>
+          <div class="stat-card c-teal"><div class="stat-label">Status Pagamento</div><div class="stat-value" style="font-size:16px;">Pendente</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Meu Extrato de Comissões</div></div>
+          <div class="info-box" style="margin-bottom:16px;">
+            💡 Suas comissões são calculadas sobre o spread entre o <strong>preço net</strong> (definido pelo administrador) e o <strong>preço que você cobra</strong> ao cliente. Você escolhe a margem dentro dos limites do seu contrato.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Contrato</th><th>Cliente</th><th>Produto</th><th>Preço Net</th><th>Cobrado</th><th>Spread</th><th>% Comissão</th><th>Comissão R$</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#CONT-1001</td><td>Maria R.</td><td>Saúde Protegida</td><td>R$ 62,00</td><td>R$ 89,90</td><td>R$ 27,90</td><td>31%</td><td style="color:var(--success);font-weight:700;">R$ 83,70</td><td><span class="badge badge-warning">Pendente</span></td></tr>
+                <tr><td>#CONT-1005</td><td>Carlos F.</td><td>Saúde Protegida</td><td>R$ 62,00</td><td>R$ 85,00</td><td>R$ 23,00</td><td>27%</td><td style="color:var(--success);font-weight:700;">R$ 69,00</td><td><span class="badge badge-success">Pago</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ PRODUÇÃO (admin only) ════ -->
     <section class="section" id="s-producao">
       <div class="page-header">
         <div><h1>Relatório de Produção</h1><p>Análise completa de produção por período, vendedor e produto</p></div>
@@ -894,122 +751,56 @@ select option { padding:8px; }
             <option>Abril 2025</option><option>Março 2025</option><option>Fevereiro 2025</option>
           </select>
           <button class="btn btn-secondary btn-sm">📥 Exportar Excel</button>
-          <button class="btn btn-secondary btn-sm">🖨️ Imprimir</button>
         </div>
       </div>
       <div class="stats-grid">
-        <div class="stat-card c-teal"><div class="stat-label">Novos Contratos</div><div class="stat-value">87</div><div class="stat-delta up">↑ 12 vs mês anterior</div></div>
-        <div class="stat-card c-success"><div class="stat-label">Produção Total</div><div class="stat-value">R$ 287k</div><div class="stat-delta up">↑ 8.4%</div></div>
-        <div class="stat-card c-warning"><div class="stat-label">Ticket Médio</div><div class="stat-value">R$ 129,80</div><div class="stat-delta up">↑ R$ 8,40</div></div>
-        <div class="stat-card c-info"><div class="stat-label">Tx. Conversão</div><div class="stat-value">68%</div><div class="stat-delta up">↑ 4 pontos</div></div>
+        <div class="stat-card c-teal"><div class="stat-label">Contratos Gerados</div><div class="stat-value">127</div></div>
+        <div class="stat-card c-success"><div class="stat-label">Receita Produzida</div><div class="stat-value">R$ 287k</div></div>
+        <div class="stat-card c-warning"><div class="stat-label">Ticket Médio</div><div class="stat-value">R$ 223</div></div>
+        <div class="stat-card c-info"><div class="stat-label">Conversão</div><div class="stat-value">68%</div></div>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Produção por Vendedor</div></div>
+        <div class="card-header"><div class="card-title">Produção por Vendedor · Abril 2025</div></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Vendedor</th><th>Tipo</th><th>Cotações</th><th>Propostas</th><th>Contratos</th><th>Receita Gerada</th><th>Comissão</th><th>Conversão</th></tr></thead>
+            <thead><tr><th>Vendedor</th><th>Tipo</th><th>Cotações</th><th>Propostas</th><th>Contratos</th><th>Conversão</th><th>Valor Gerado</th><th>Comissão</th></tr></thead>
             <tbody>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td><td><span class="badge badge-info">PF</span></td><td>48</td><td>38</td><td>34</td><td><strong>R$ 12.490</strong></td><td style="color:var(--success);font-weight:700;">R$ 3.820</td><td>71%</td></tr>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva</div></td><td><span class="badge badge-teal">PJ</span></td><td>40</td><td>32</td><td>28</td><td><strong>R$ 9.870</strong></td><td style="color:var(--success);font-weight:700;">R$ 2.940</td><td>70%</td></tr>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td><td><span class="badge badge-info">PF</span></td><td>30</td><td>24</td><td>21</td><td><strong>R$ 7.210</strong></td><td style="color:var(--success);font-weight:700;">R$ 2.100</td><td>70%</td></tr>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">ST</div>Sind. Trabalhadores</div></td><td><span class="badge badge-success">Sindicato</span></td><td>28</td><td>22</td><td>19</td><td><strong>R$ 5.780</strong></td><td style="color:var(--success);font-weight:700;">R$ 1.540</td><td>68%</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva</div></td><td><span class="badge badge-info">PJ</span></td><td>42</td><td>32</td><td>28</td><td>67%</td><td>R$ 38.600</td><td style="color:var(--success);font-weight:700;">R$ 5.800</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td><td><span class="badge badge-teal">PF</span></td><td>51</td><td>39</td><td>34</td><td>67%</td><td>R$ 42.100</td><td style="color:var(--success);font-weight:700;">R$ 4.200</td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td><td><span class="badge badge-teal">PF</span></td><td>30</td><td>24</td><td>21</td><td>70%</td><td>R$ 28.900</td><td style="color:var(--success);font-weight:700;">R$ 3.100</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ════ COMISSÕES ════ -->
-    <section class="section" id="s-comissoes">
-      <div class="page-header">
-        <div><h1>Comissões</h1><p>Gestão e pagamento de comissões para vendedores PF e PJ</p></div>
-        <div class="actions-bar">
-          <button class="btn btn-secondary btn-sm">📥 Exportar</button>
-          <button class="btn btn-primary btn-sm" onclick="showToast('Lote de pagamento gerado no Asaas! ✅')">💸 Pagar Lote</button>
-        </div>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card c-warning"><div class="stat-label">A Pagar (Abr)</div><div class="stat-value">R$ 24,6k</div></div>
-        <div class="stat-card c-success"><div class="stat-label">Pago (Mar)</div><div class="stat-value">R$ 22,1k</div></div>
-        <div class="stat-card c-info"><div class="stat-label">Vendedores</div><div class="stat-value">47</div></div>
-        <div class="stat-card c-teal"><div class="stat-label">Ticket Médio Comissão</div><div class="stat-value">R$ 524</div></div>
-      </div>
-      <div class="card">
-        <div class="card-header"><div class="card-title">Comissões do Mês · Abril 2025</div></div>
-        <div class="warning-box" style="margin-bottom:16px;">
-          📤 Para receber sua comissão, o vendedor deve <strong>fazer upload da Nota Fiscal</strong> até o dia 25 do mês. Após validação, o pagamento é processado via Pix no último dia útil.
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Vendedor</th><th>Tipo</th><th>CPF/CNPJ</th><th>Contratos</th><th>Receita</th><th>% Médio</th><th>Comissão</th><th>Nota Fiscal</th><th>Status</th><th>Ações</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td>
-                <td><span class="badge badge-info">PF</span></td>
-                <td>123.456.789-00</td>
-                <td>34</td>
-                <td>R$ 12.490</td>
-                <td>30.6%</td>
-                <td style="font-weight:800;color:var(--success);">R$ 3.820</td>
-                <td><span class="badge badge-success">✅ Enviada</span></td>
-                <td><span class="badge badge-warning">Aguard. Pagto</span></td>
-                <td><button class="btn btn-primary btn-sm" onclick="showToast('Pagamento de R$ 3.820 enviado ao Roberto! ✅')">Pagar</button></td>
-              </tr>
-              <tr>
-                <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva</div></td>
-                <td><span class="badge badge-teal">PJ</span></td>
-                <td>12.345.678/0001-99</td>
-                <td>28</td>
-                <td>R$ 9.870</td>
-                <td>29.8%</td>
-                <td style="font-weight:800;color:var(--success);">R$ 2.940</td>
-                <td><span class="badge badge-success">✅ Enviada</span></td>
-                <td><span class="badge badge-success">Pago</span></td>
-                <td><button class="btn btn-secondary btn-sm">Ver recibo</button></td>
-              </tr>
-              <tr>
-                <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td>
-                <td><span class="badge badge-info">PF</span></td>
-                <td>321.654.987-00</td>
-                <td>21</td>
-                <td>R$ 7.210</td>
-                <td>29.1%</td>
-                <td style="font-weight:800;color:var(--success);">R$ 2.100</td>
-                <td><span class="badge badge-danger">⏳ Pendente</span></td>
-                <td><span class="badge badge-gray">Aguard. NF</span></td>
-                <td><button class="btn btn-secondary btn-sm" onclick="showToast('Lembrete de NF enviado por WhatsApp! ✅')">📲 Lembrar</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ════ USUÁRIOS ════ -->
+    <!-- ════ USUÁRIOS (admin only) ════ -->
     <section class="section" id="s-usuarios">
       <div class="page-header">
-        <div><h1>Usuários</h1><p>Gerenciar equipe interna da WeLife e permissões de acesso</p></div>
+        <div><h1>Usuários Internos</h1><p>Gerenciamento de acessos ao painel administrativo</p></div>
         <button class="btn btn-primary" onclick="openModal('modal-usuario')">+ Novo Usuário</button>
       </div>
+      <div class="danger-box" style="margin-bottom:20px;">
+        🔒 Esta área gerencia <strong>usuários internos da WeLife</strong> com acesso ao painel administrativo. Para cadastrar vendedores PF/PJ, use o menu <strong>Vendedores</strong>.
+      </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Usuários do Sistema</div></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Último acesso</th><th>Status</th><th>Ações</th></tr></thead>
+            <thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Último Acesso</th><th>Status</th><th>Ações</th></tr></thead>
             <tbody>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:var(--teal-accent);color:white;">AD</div>Administrador WeLife</div></td><td>admin@welifesaude.com.br</td><td><span class="badge badge-teal">Super Admin</span></td><td>Agora</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CF</div>Carlos Financeiro</div></td><td>carlos.f@welifesaude.com.br</td><td><span class="badge badge-info">Financeiro</span></td><td>há 2h</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
-              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">MO</div>Maria Operações</div></td><td>maria.o@welifesaude.com.br</td><td><span class="badge badge-warning">Operacional</span></td><td>há 1d</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar" style="background:var(--teal-accent);color:white;">AD</div>Administrador WeLife</div></td><td>admin@welife.com.br</td><td><span class="badge badge-admin">Super Admin</span></td><td>Agora</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CF</div>Carlos Financeiro</div></td><td>carlos@welife.com.br</td><td><span class="badge badge-info">Financeiro</span></td><td>há 2h</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">MO</div>Maria Operações</div></td><td>maria@welife.com.br</td><td><span class="badge badge-warning">Operacional</span></td><td>há 1d</td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Editar</button></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ════ VENDEDORES ════ -->
+    <!-- ════ VENDEDORES (admin only) ════ -->
     <section class="section" id="s-vendedores">
       <div class="page-header">
-        <div><h1>Vendedores</h1><p>Cadastro e gestão de vendedores PF e PJ (Corretores, Sindicatos, Assessorias)</p></div>
+        <div><h1>Vendedores</h1><p>Cadastro e gestão de vendedores PF e PJ</p></div>
         <button class="btn btn-primary" onclick="openModal('modal-vendedor')">+ Cadastrar Vendedor</button>
       </div>
       <div class="tabs">
@@ -1022,10 +813,10 @@ select option { padding:8px; }
           <div class="card-header"><div class="card-title">Vendedores Pessoa Física</div></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Nome</th><th>CPF</th><th>Celular</th><th>E-mail</th><th>Contratos</th><th>Comissão Acum.</th><th>Documentos</th><th>Status</th><th>Ações</th></tr></thead>
+              <thead><tr><th>Nome</th><th>CPF</th><th>Celular</th><th>E-mail</th><th>Contratos</th><th>Comissão Acum.</th><th>Produtos Autorizados</th><th>Status</th><th>Ações</th></tr></thead>
               <tbody>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td><td>123.456.789-00</td><td>(11) 99999-1111</td><td>roberto@email.com</td><td>34</td><td style="color:var(--success);font-weight:700;">R$ 18.400</td><td><span class="badge badge-success">✅ Completo</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td><td>321.654.987-00</td><td>(11) 98888-2222</td><td>patricia@email.com</td><td>21</td><td style="color:var(--success);font-weight:700;">R$ 9.200</td><td><span class="badge badge-warning">⏳ Pendente</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">RS</div>Roberto Silva</div></td><td>123.456.789-00</td><td>(11) 99999-1111</td><td>roberto@email.com</td><td>34</td><td style="color:var(--success);font-weight:700;">R$ 18.400</td><td><span class="badge badge-teal">Saúde</span> <span class="badge badge-info">Odonto</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-vendedor')">Ver</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">PA</div>Patricia Alves</div></td><td>321.654.987-00</td><td>(11) 98888-2222</td><td>patricia@email.com</td><td>21</td><td style="color:var(--success);font-weight:700;">R$ 9.200</td><td><span class="badge badge-teal">Saúde</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-vendedor')">Ver</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -1033,12 +824,12 @@ select option { padding:8px; }
       </div>
       <div class="tab-panel" id="tab-pj">
         <div class="card">
-          <div class="card-header"><div class="card-title">Vendedores Pessoa Jurídica · Corretoras e Assessorias</div></div>
+          <div class="card-header"><div class="card-title">Corretoras e Assessorias PJ</div></div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Razão Social</th><th>CNPJ</th><th>SUSEP</th><th>Responsável</th><th>Contratos</th><th>Comissão Acum.</th><th>Documentos</th><th>Status</th><th>Ações</th></tr></thead>
+              <thead><tr><th>Razão Social</th><th>CNPJ</th><th>SUSEP</th><th>Responsável</th><th>Contratos</th><th>Comissão Acum.</th><th>Produtos Autorizados</th><th>Status</th><th>Ações</th></tr></thead>
               <tbody>
-                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva Ltda</div></td><td>12.345.678/0001-99</td><td>10.1234.5</td><td>João Silva</td><td>28</td><td style="color:var(--success);font-weight:700;">R$ 14.700</td><td><span class="badge badge-success">✅ Completo</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">CS</div>Corretora Silva Ltda</div></td><td>12.345.678/0001-99</td><td>10.1234.5</td><td>João Silva</td><td>28</td><td style="color:var(--success);font-weight:700;">R$ 14.700</td><td><span class="badge badge-teal">Saúde</span> <span class="badge badge-info">Odonto</span> <span class="badge badge-success">Vida</span></td><td><span class="badge badge-success">Ativo</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
               </tbody>
             </table>
           </div>
@@ -1059,56 +850,23 @@ select option { padding:8px; }
       </div>
     </section>
 
-    <!-- ════ MATERIAL DE APOIO ════ -->
+    <!-- ════ MATERIAL ════ -->
     <section class="section" id="s-material">
       <div class="page-header">
         <div><h1>Material de Apoio</h1><p>Treinamentos, manuais e materiais de venda</p></div>
-        <button class="btn btn-primary btn-sm">+ Adicionar Material</button>
+        <button class="btn btn-primary btn-sm admin-btn">+ Adicionar Material</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">📘</div>
-          <div style="font-size:14px;font-weight:700;">Manual do Corretor</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Guia completo para venda dos produtos WeLife</div>
-          <button class="btn btn-primary btn-sm">📥 Download PDF</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">🎬</div>
-          <div style="font-size:14px;font-weight:700;">Treinamento em Vídeo</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Como usar o portal e fazer cotações</div>
-          <button class="btn btn-secondary btn-sm">▶️ Assistir</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">📊</div>
-          <div style="font-size:14px;font-weight:700;">Tabela de Preços</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Preços net e comissões atualizados</div>
-          <button class="btn btn-secondary btn-sm">📥 Baixar Excel</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">📣</div>
-          <div style="font-size:14px;font-weight:700;">Materiais de Venda</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Flyers, banners e posts para redes sociais</div>
-          <button class="btn btn-secondary btn-sm">📦 Ver pasta</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">📋</div>
-          <div style="font-size:14px;font-weight:700;">Fichas Cadastrais</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Formulários PF e PJ para cadastro</div>
-          <button class="btn btn-secondary btn-sm">📥 Download</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:40px;margin-bottom:12px;">⚖️</div>
-          <div style="font-size:14px;font-weight:700;">Regulamentos</div>
-          <div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Condições gerais dos produtos</div>
-          <button class="btn btn-secondary btn-sm">📄 Ver docs</button>
-        </div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">📘</div><div style="font-size:14px;font-weight:700;">Manual do Corretor</div><div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Guia completo para venda dos produtos WeLife</div><button class="btn btn-primary btn-sm">📥 Download PDF</button></div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">🎬</div><div style="font-size:14px;font-weight:700;">Treinamento em Vídeo</div><div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Como usar o portal e fazer cotações</div><button class="btn btn-secondary btn-sm">▶️ Assistir</button></div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:40px;margin-bottom:12px;">📊</div><div style="font-size:14px;font-weight:700;">Tabela de Preços</div><div style="font-size:12px;color:var(--text-light);margin:6px 0 16px;">Preços net e comissões atualizados</div><button class="btn btn-secondary btn-sm">📥 Baixar Excel</button></div>
       </div>
     </section>
 
     <!-- ════ ATENDIMENTO ════ -->
     <section class="section" id="s-atendimento">
       <div class="page-header">
-        <div><h1>Atendimento</h1><p>Central de suporte a vendedores e clientes</p></div>
+        <div><h1>Atendimento</h1><p>Central de suporte</p></div>
         <button class="btn btn-primary btn-sm">+ Novo Ticket</button>
       </div>
       <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);">
@@ -1125,142 +883,57 @@ select option { padding:8px; }
             <tbody>
               <tr><td>#T-084</td><td>Roberto Silva</td><td>Dúvida sobre cálculo de comissão</td><td><span class="badge badge-info">Financeiro</span></td><td><span class="badge badge-warning">Média</span></td><td>02/04</td><td><span class="badge badge-warning">Aberto</span></td><td><button class="btn btn-primary btn-sm">Responder</button></td></tr>
               <tr><td>#T-083</td><td>Corretora Silva</td><td>Erro ao gerar proposta</td><td><span class="badge badge-danger">Sistema</span></td><td><span class="badge badge-danger">Alta</span></td><td>01/04</td><td><span class="badge badge-info">Em andamento</span></td><td><button class="btn btn-primary btn-sm">Responder</button></td></tr>
-              <tr><td>#T-082</td><td>Patricia Alves</td><td>Atualização de dados cadastrais</td><td><span class="badge badge-teal">Cadastro</span></td><td><span class="badge badge-gray">Baixa</span></td><td>31/03</td><td><span class="badge badge-success">Resolvido</span></td><td><button class="btn btn-secondary btn-sm">Ver</button></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ════ CRM CLIENTES ════ -->
+    <!-- ════ CRM (admin only) ════ -->
     <section class="section" id="s-clientes">
       <div class="page-header">
-        <div><h1>CRM Clientes</h1><p>Perfil completo, mídias sociais e oportunidades de venda cruzada</p></div>
+        <div><h1>CRM Clientes</h1><p>Perfil completo e oportunidades de venda cruzada</p></div>
         <button class="btn btn-primary btn-sm">+ Novo Cliente</button>
       </div>
       <div class="card">
         <div class="card-header"><div class="card-title">Base de Clientes</div></div>
-        <div class="info-box" style="margin-bottom:16px;">
-          📱 As mídias sociais (Facebook, Instagram, LinkedIn) registradas na proposta permitem rastrear o perfil do cliente e oferecer produtos personalizados do ecossistema WeLife.
-        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Cliente</th><th>CPF</th><th>Produto(s)</th><th>Cidade</th><th>Redes Sociais</th><th>Perfil</th><th>Oportunidade</th><th>Ações</th></tr></thead>
+            <thead><tr><th>Cliente</th><th>CPF</th><th>Produto(s)</th><th>Cidade</th><th>Redes Sociais</th><th>Oportunidade</th><th>Ações</th></tr></thead>
             <tbody>
-              <tr>
-                <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">MR</div>Maria Rodrigues</div></td>
-                <td>123.456.789-00</td>
-                <td><span class="badge badge-teal">Saúde</span></td>
-                <td>São Paulo-SP</td>
-                <td>
-                  <div style="display:flex;gap:4px;">
-                    <span style="background:#1877f2;color:white;font-size:10px;padding:2px 6px;border-radius:3px;">fb</span>
-                    <span style="background:#e1306c;color:white;font-size:10px;padding:2px 6px;border-radius:3px;">ig</span>
-                  </div>
-                </td>
-                <td><span class="badge badge-info">Família</span></td>
-                <td><span class="badge badge-success">Odonto · Vida</span></td>
-                <td><button class="btn btn-primary btn-sm">Ver perfil</button></td>
-              </tr>
-              <tr>
-                <td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">JS</div>João da Silva</div></td>
-                <td>987.654.321-00</td>
-                <td><span class="badge badge-info">Odonto</span></td>
-                <td>Campinas-SP</td>
-                <td>
-                  <div style="display:flex;gap:4px;">
-                    <span style="background:#0077b5;color:white;font-size:10px;padding:2px 6px;border-radius:3px;">in</span>
-                  </div>
-                </td>
-                <td><span class="badge badge-teal">Profissional</span></td>
-                <td><span class="badge badge-success">Saúde · Vida</span></td>
-                <td><button class="btn btn-primary btn-sm">Ver perfil</button></td>
-              </tr>
+              <tr><td><div style="display:flex;align-items:center;gap:8px;"><div class="avatar">MR</div>Maria Rodrigues</div></td><td>123.456.789-00</td><td><span class="badge badge-teal">Saúde</span></td><td>São Paulo-SP</td><td><span style="background:#1877f2;color:white;font-size:10px;padding:2px 6px;border-radius:3px;">fb</span></td><td><span class="badge badge-success">Odonto · Vida</span></td><td><button class="btn btn-primary btn-sm">Ver perfil</button></td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- ════ INTEGRAÇÕES ════ -->
+    <!-- ════ INTEGRAÇÕES (admin only) ════ -->
     <section class="section" id="s-integracoes">
-      <div class="page-header">
-        <div><h1>Integrações</h1><p>Conectores externos e APIs do sistema</p></div>
-      </div>
+      <div class="page-header"><div><h1>Integrações</h1><p>Conectores externos e APIs do sistema</p></div></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">💳</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Asaas</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Cobrança, boleto, Pix e cartão</div>
-          <span class="badge badge-success" style="margin-bottom:12px;">🟢 Conectado</span><br>
-          <button class="btn btn-secondary btn-sm">Configurar</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">💬</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">WhatsApp Business</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Notificações e confirmações</div>
-          <span class="badge badge-success" style="margin-bottom:12px;">🟢 Conectado</span><br>
-          <button class="btn btn-secondary btn-sm">Configurar</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">📧</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">E-mail Marketing</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Envio automático de documentos</div>
-          <span class="badge badge-warning" style="margin-bottom:12px;">🟡 Pendente</span><br>
-          <button class="btn btn-primary btn-sm">Conectar</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">☁️</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Backup Automático</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Backup diário em 3 servidores distintos</div>
-          <span class="badge badge-success" style="margin-bottom:12px;">🟢 Ativo · Último: hoje 03:00</span><br>
-          <button class="btn btn-secondary btn-sm">Ver logs</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">🔒</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">Certificados SSL/TLS</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Segurança e criptografia de dados</div>
-          <span class="badge badge-success" style="margin-bottom:12px;">🟢 Válido até Jan/2026</span><br>
-          <button class="btn btn-secondary btn-sm">Detalhes</button>
-        </div>
-        <div class="card" style="text-align:center;padding:24px;">
-          <div style="font-size:36px;margin-bottom:8px;">📊</div>
-          <div style="font-size:15px;font-weight:700;margin-bottom:4px;">LGPD & Conformidade</div>
-          <div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Proteção de dados e auditoria</div>
-          <span class="badge badge-success" style="margin-bottom:12px;">🟢 Conformidade ativa</span><br>
-          <button class="btn btn-secondary btn-sm">Relatório</button>
-        </div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:8px;">💳</div><div style="font-size:15px;font-weight:700;margin-bottom:4px;">Asaas</div><div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Cobrança, boleto, Pix e cartão</div><span class="badge badge-success" style="margin-bottom:12px;">🟢 Conectado</span><br><button class="btn btn-secondary btn-sm">Configurar</button></div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:8px;">💬</div><div style="font-size:15px;font-weight:700;margin-bottom:4px;">WhatsApp Business</div><div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Notificações e confirmações</div><span class="badge badge-success" style="margin-bottom:12px;">🟢 Conectado</span><br><button class="btn btn-secondary btn-sm">Configurar</button></div>
+        <div class="card" style="text-align:center;padding:24px;"><div style="font-size:36px;margin-bottom:8px;">📧</div><div style="font-size:15px;font-weight:700;margin-bottom:4px;">E-mail Marketing</div><div style="font-size:12px;color:var(--text-light);margin-bottom:12px;">Envio automático de documentos</div><span class="badge badge-warning" style="margin-bottom:12px;">🟡 Pendente</span><br><button class="btn btn-primary btn-sm">Conectar</button></div>
       </div>
     </section>
 
-    <!-- ════ CONFIGURAÇÕES ════ -->
+    <!-- ════ CONFIGURAÇÕES (admin only) ════ -->
     <section class="section" id="s-configuracoes">
-      <div class="page-header">
-        <div><h1>Configurações</h1><p>Parâmetros do sistema WeLife</p></div>
-      </div>
+      <div class="page-header"><div><h1>Configurações</h1><p>Parâmetros globais do sistema</p></div></div>
       <div class="grid-2">
         <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">🏢 Dados da Empresa</div>
-          <div class="form-row cols-2">
-            <div class="form-group"><label>Razão Social</label><input type="text" value="WeLife Saúde Ltda."></div>
-            <div class="form-group"><label>CNPJ</label><input type="text" value="00.000.000/0001-00"></div>
-          </div>
-          <div class="form-row cols-2">
-            <div class="form-group"><label>E-mail</label><input type="email" value="contato@welifesaude.com.br"></div>
-            <div class="form-group"><label>WhatsApp Suporte</label><input type="text" value="(11) 97690-6275"></div>
-          </div>
-          <button class="btn btn-primary btn-sm" onclick="showToast('Dados salvos com sucesso! ✅')">Salvar</button>
+          <div class="card-header"><div class="card-title">⚙️ Parâmetros Gerais</div></div>
+          <div class="form-group"><label>Nome da Empresa</label><input type="text" value="WeLife Saúde"></div>
+          <div class="form-group"><label>CNPJ</label><input type="text" value="12.345.678/0001-90"></div>
+          <div class="form-group"><label>E-mail Administrativo</label><input type="email" value="admin@welife.com.br"></div>
+          <button class="btn btn-primary btn-sm">💾 Salvar Configurações</button>
         </div>
         <div class="card">
-          <div class="card-title" style="margin-bottom:16px;">🔔 Notificações</div>
-          <div style="display:flex;flex-direction:column;gap:12px;">
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;"><input type="checkbox" checked> Alertas de novos contratos por e-mail</label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;"><input type="checkbox" checked> WhatsApp automático ao cliente após proposta aprovada</label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;"><input type="checkbox" checked> Lembrete de vencimento 30 dias antes</label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;"><input type="checkbox"> Relatório mensal automático por e-mail</label>
-            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13px;"><input type="checkbox" checked> Alerta de nota fiscal pendente (dia 20)</label>
-          </div>
-          <button class="btn btn-primary btn-sm" style="margin-top:16px;" onclick="showToast('Notificações atualizadas! ✅')">Salvar</button>
+          <div class="card-header"><div class="card-title">🔐 Segurança</div></div>
+          <div class="form-group"><label>Política de Senhas</label><select><option>Mínimo 8 caracteres</option><option>Mínimo 12 caracteres com especiais</option></select></div>
+          <div class="form-group"><label>Sessão expira após</label><select><option>8 horas</option><option>4 horas</option><option>24 horas</option></select></div>
+          <button class="btn btn-primary btn-sm">💾 Salvar</button>
         </div>
       </div>
     </section>
@@ -1268,81 +941,45 @@ select option { padding:8px; }
   </main>
 </div>
 
-<!-- ════ MODAIS ════ -->
-
-<!-- Modal: Produto -->
-<div class="modal-overlay" id="modal-produto">
-  <div class="modal">
-    <div class="modal-header">
-      <h3>📦 Cadastrar / Editar Produto</h3>
-      <button class="close-btn" onclick="closeModal('modal-produto')">×</button>
-    </div>
-    <div class="modal-body">
-      <fieldset><legend>Informações do Produto</legend>
-        <div class="form-row cols-2">
-          <div class="form-group"><label>Nome do Produto</label><input type="text" placeholder="ex: Saúde Protegida"></div>
-          <div class="form-group"><label>Categoria</label><select><option>Saúde</option><option>Odonto</option><option>Seguro Vida</option><option>Seg. Residencial</option><option>Seg. Celular</option></select></div>
-        </div>
-        <div class="form-row cols-3">
-          <div class="form-group"><label>Preço Net (R$)</label><input type="number" placeholder="0,00"></div>
-          <div class="form-group"><label>Preço Mín. Venda (R$)</label><input type="number" placeholder="0,00"></div>
-          <div class="form-group"><label>Preço Máx. Venda (R$)</label><input type="number" placeholder="0,00"></div>
-        </div>
-        <div class="form-group"><label>Descrição</label><textarea rows="3" placeholder="Descreva o produto..."></textarea></div>
-      </fieldset>
-      <fieldset><legend>Tabela por Tipo de Vendedor</legend>
-        <div class="info-box" style="margin-bottom:12px;font-size:12px;">Configure preço e comissão para cada tipo de vendedor. O preço Net é o custo mínimo e a base de cálculo da comissão.</div>
-        <div class="form-row cols-3">
-          <div class="form-group"><label>Tipo de Vendedor</label><select><option>Corretor PJ</option><option>Vendedor PF</option><option>Sindicato</option><option>Assessoria</option></select></div>
-          <div class="form-group"><label>Preço Mín. p/ este tipo</label><input type="number" placeholder="0,00"></div>
-          <div class="form-group"><label>Comissão Máx. (%)</label><input type="number" placeholder="0"></div>
-        </div>
-      </fieldset>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal('modal-produto')">Cancelar</button>
-      <button class="btn btn-primary" onclick="closeModal('modal-produto');showToast('Produto salvo com sucesso! ✅')">💾 Salvar Produto</button>
-    </div>
-  </div>
-</div>
+<!-- ════ MODALS ════ -->
 
 <!-- Modal: Cotação -->
 <div class="modal-overlay" id="modal-cotacao">
   <div class="modal">
-    <div class="modal-header">
-      <h3>📋 Nova Cotação</h3>
-      <button class="close-btn" onclick="closeModal('modal-cotacao')">×</button>
-    </div>
+    <div class="modal-header"><h3>📋 Nova Cotação</h3><button class="close-btn" onclick="closeModal('modal-cotacao')">×</button></div>
     <div class="modal-body">
-      <fieldset><legend>Dados do Cliente</legend>
+      <fieldset><legend>Cliente</legend>
         <div class="form-row cols-2">
-          <div class="form-group"><label>Nome Completo</label><input type="text" placeholder="Nome do cliente"></div>
-          <div class="form-group"><label>CPF</label><input type="text" placeholder="000.000.000-00"></div>
+          <div class="form-group"><label>Nome do Cliente</label><input type="text" placeholder="Nome completo"></div>
+          <div class="form-group"><label>CPF / CNPJ</label><input type="text"></div>
         </div>
         <div class="form-row cols-2">
-          <div class="form-group"><label>E-mail</label><input type="email" placeholder="email@exemplo.com"></div>
-          <div class="form-group"><label>Celular / WhatsApp</label><input type="text" placeholder="(11) 99999-0000"></div>
-        </div>
-        <div class="form-row cols-3">
-          <div class="form-group"><label>Facebook</label><input type="text" placeholder="@usuário"></div>
-          <div class="form-group"><label>Instagram</label><input type="text" placeholder="@usuário"></div>
-          <div class="form-group"><label>LinkedIn</label><input type="text" placeholder="URL do perfil"></div>
+          <div class="form-group"><label>Celular</label><input type="text"></div>
+          <div class="form-group"><label>E-mail</label><input type="email"></div>
         </div>
       </fieldset>
-      <fieldset><legend>Produto e Precificação</legend>
-        <div class="form-row cols-3">
-          <div class="form-group"><label>Produto</label><select onchange="calcComissao()"><option>Saúde Protegida</option><option>Odonto</option><option>Seguro Vida</option></select></div>
-          <div class="form-group"><label>Nº de Vidas</label><input type="number" id="num-vidas" value="1" min="1" oninput="calcComissao()"></div>
-          <div class="form-group"><label>Preço Net/vida (R$)</label><input type="number" id="preco-net" value="62" readonly style="background:var(--gray-100)"></div>
+      <fieldset><legend>Produto</legend>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>Produto</label>
+            <select id="cot-produto" onchange="onProdutoChange()">
+              <option value="">Selecione...</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Nº de Vidas / Beneficiários</label><input type="number" id="num-vidas" value="1" min="1" oninput="calcComissao()"></div>
         </div>
         <div class="form-row cols-3">
-          <div class="form-group"><label>Preço Cobrado/vida (R$)</label><input type="number" id="preco-cobrado" value="89.90" oninput="calcComissao()"></div>
-          <div class="form-group"><label>Total (R$)</label><input type="number" id="total-cotacao" readonly style="background:var(--gray-100);font-weight:700;"></div>
+          <div class="form-group"><label>Preço Net/vida (R$)</label><input type="number" id="preco-net" readonly style="background:var(--gray-100)"></div>
+          <div class="form-group"><label>Meu Preço (R$/vida)</label><input type="number" id="preco-cobrado" oninput="calcComissao()" placeholder="Defina o valor"></div>
           <div class="form-group"><label>% Comissão</label><input type="text" id="perc-comissao" readonly style="background:var(--teal-pale);font-weight:700;color:var(--teal-dark);"></div>
         </div>
-        <div class="commission-highlight" id="comissao-display">
-          Preencha os valores acima para calcular a comissão
+        <div class="form-row cols-2">
+          <div class="form-group"><label>Total ao Cliente (R$)</label><input type="number" id="total-cotacao" readonly style="background:var(--gray-100);font-weight:700;"></div>
+          <div class="form-group"><label>Minha Comissão (R$)</label><input type="text" id="minha-comissao" readonly style="background:#e8f5f0;font-weight:700;color:var(--success);"></div>
         </div>
+        <div class="commission-highlight" id="comissao-display" style="font-size:13px;">
+          Selecione o produto e defina o preço para calcular a comissão
+        </div>
+        <div id="cot-limites" style="display:none;margin-top:10px;" class="warning-box"></div>
       </fieldset>
     </div>
     <div class="modal-footer">
@@ -1356,12 +993,9 @@ select option { padding:8px; }
 <!-- Modal: Proposta -->
 <div class="modal-overlay" id="modal-proposta">
   <div class="modal">
-    <div class="modal-header">
-      <h3>📝 Nova Proposta</h3>
-      <button class="close-btn" onclick="closeModal('modal-proposta')">×</button>
-    </div>
+    <div class="modal-header"><h3>📝 Nova Proposta</h3><button class="close-btn" onclick="closeModal('modal-proposta')">×</button></div>
     <div class="modal-body">
-      <fieldset><legend>Dados do Segurado / Contratante</legend>
+      <fieldset><legend>Dados do Segurado</legend>
         <div class="form-row cols-2">
           <div class="form-group"><label>Nome Completo</label><input type="text"></div>
           <div class="form-group"><label>CPF / CNPJ</label><input type="text"></div>
@@ -1374,43 +1008,160 @@ select option { padding:8px; }
         <div class="form-row cols-3">
           <div class="form-group"><label>CEP</label><input type="text"></div>
           <div class="form-group"><label>Cidade</label><input type="text"></div>
-          <div class="form-group"><label>UF</label><select><option>SP</option><option>RJ</option><option>MG</option></select></div>
-        </div>
-        <div class="form-row cols-3">
-          <div class="form-group"><label>Facebook</label><input type="text" placeholder="@usuário"></div>
-          <div class="form-group"><label>Instagram</label><input type="text" placeholder="@usuário"></div>
-          <div class="form-group"><label>LinkedIn</label><input type="text" placeholder="URL do perfil"></div>
+          <div class="form-group"><label>UF</label><select><option>SP</option><option>RJ</option><option>MG</option><option>RS</option></select></div>
         </div>
       </fieldset>
-      <fieldset><legend>Produto e Condições Comerciais</legend>
+      <fieldset><legend>Produto e Condições</legend>
         <div class="form-row cols-2">
-          <div class="form-group"><label>Produto</label><select><option>Saúde Protegida</option><option>Odonto</option><option>Seguro Vida</option></select></div>
+          <div class="form-group"><label>Produto</label>
+            <select id="prop-produto"><option>Saúde Protegida</option><option>Odonto</option><option>Seguro Vida</option></select>
+          </div>
           <div class="form-group"><label>Forma de Pagamento</label><select><option>Pix (Asaas)</option><option>Cartão de Crédito</option><option>Boleto Mensal</option></select></div>
         </div>
         <div class="form-row cols-3">
           <div class="form-group"><label>Valor Mensal (R$)</label><input type="number"></div>
           <div class="form-group"><label>% Comissão</label><input type="number" style="background:var(--teal-pale);"></div>
-          <div class="form-group"><label>Vendedor</label><select><option>Roberto Silva</option><option>Patricia Alves</option><option>Corretora Silva</option></select></div>
+          <div class="form-group admin-field"><label>Vendedor</label><select><option>Roberto Silva</option><option>Patricia Alves</option><option>Corretora Silva</option></select></div>
         </div>
       </fieldset>
-      <div class="warning-box">
-        ⚡ Ao transmitir, o cliente receberá automaticamente um <strong>WhatsApp</strong> com o link de pagamento via <strong>Asaas</strong>.
-      </div>
+      <div class="warning-box">⚡ Ao transmitir, o cliente receberá automaticamente um <strong>WhatsApp</strong> com o link de pagamento via <strong>Asaas</strong>.</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeModal('modal-proposta')">Cancelar</button>
-      <button class="btn btn-primary" onclick="closeModal('modal-proposta');showToast('Proposta transmitida! WhatsApp enviado ao cliente via Asaas ✅')">🚀 Transmitir Proposta</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-proposta');showToast('Proposta transmitida! WhatsApp enviado ao cliente ✅')">🚀 Transmitir Proposta</button>
     </div>
   </div>
 </div>
 
-<!-- Modal: Vendedor -->
+<!-- Modal: Produto (admin only) -->
+<div class="modal-overlay" id="modal-produto">
+  <div class="modal" style="width:720px;">
+    <div class="modal-header"><h3>📦 Novo Produto</h3><button class="close-btn" onclick="closeModal('modal-produto')">×</button></div>
+    <div class="modal-body">
+      <div class="form-row cols-2">
+        <div class="form-group"><label>Nome do Produto</label><input type="text" id="np-nome" placeholder="Ex: Saúde Empresarial"></div>
+        <div class="form-group"><label>Categoria / Ícone</label><select id="np-icone"><option value="🏥">🏥 Saúde</option><option value="🦷">🦷 Odonto</option><option value="🛡️">🛡️ Seguro de Vida</option><option value="🏠">🏠 Residencial</option><option value="📱">📱 Celular</option><option value="🚗">🚗 Auto</option></select></div>
+      </div>
+      <div class="form-group"><label>Descrição</label><input type="text" id="np-desc" placeholder="Breve descrição do produto"></div>
+      <div class="form-row cols-2">
+        <div class="form-group"><label>Preço Net (custo mínimo) R$</label><input type="number" id="np-net" placeholder="0,00"></div>
+        <div class="form-group"><label>Cor do Card</label><select id="np-cor"><option value="var(--teal-accent)">Verde Teal (padrão)</option><option value="var(--info)">Azul</option><option value="var(--success)">Verde</option><option value="var(--warning)">Amarelo</option><option value="var(--danger)">Vermelho</option></select></div>
+      </div>
+      <div class="form-group"><label>Descrição dos Benefícios</label><textarea id="np-beneficios" rows="3" placeholder="Liste os principais benefícios e coberturas..."></textarea></div>
+      <div class="info-box">💡 Após criar o produto, você poderá criar tabelas de preço específicas para cada tipo de vendedor com preços mínimos, máximos e faixas de comissão.</div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-produto')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarProduto()">💾 Criar Produto</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nova Tabela (admin only) -->
+<div class="modal-overlay" id="modal-nova-tabela">
+  <div class="modal" style="width:760px;">
+    <div class="modal-header"><h3>📊 Nova Tabela de Preço</h3><button class="close-btn" onclick="closeModal('modal-nova-tabela')">×</button></div>
+    <div class="modal-body">
+      <!-- Wizard steps -->
+      <div class="wizard-steps">
+        <div class="wizard-step active" id="wstep-1" onclick="goStep(1)">1. Produto</div>
+        <div class="wizard-step" id="wstep-2" onclick="goStep(2)">2. Vendedor</div>
+        <div class="wizard-step" id="wstep-3" onclick="goStep(3)">3. Preços & Comissão</div>
+        <div class="wizard-step" id="wstep-4" onclick="goStep(4)">4. Confirmar</div>
+      </div>
+
+      <!-- Step 1: Produto -->
+      <div class="wizard-panel active" id="wpanel-1">
+        <div class="form-group">
+          <label>Selecione o Produto</label>
+          <select id="nt-produto" onchange="onNtProdutoChange()" style="font-size:15px;padding:12px;">
+            <option value="">-- Selecione um produto existente --</option>
+          </select>
+        </div>
+        <div style="text-align:center;padding:16px 0;color:var(--text-light);">— ou —</div>
+        <button class="btn btn-secondary" style="width:100%;" onclick="closeModal('modal-nova-tabela');openModal('modal-produto');showToast('Crie o produto primeiro, depois volte para criar a tabela.')">
+          ➕ Criar Novo Produto e Depois Voltar
+        </button>
+        <div id="nt-prod-info" style="display:none;margin-top:16px;" class="info-box"></div>
+      </div>
+
+      <!-- Step 2: Vendedor -->
+      <div class="wizard-panel" id="wpanel-2">
+        <div class="form-row cols-2">
+          <div class="form-group">
+            <label>Tipo de Vendedor</label>
+            <select id="nt-tipo-vendedor" style="font-size:14px;padding:10px;">
+              <option value="pf">👤 Vendedor Pessoa Física</option>
+              <option value="pj">🏢 Corretor PJ / Corretora</option>
+              <option value="sindicato">🤝 Sindicato / Associação</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Vendedor Específico (opcional)</label>
+            <select id="nt-vendedor-especifico">
+              <option value="">Todos deste tipo</option>
+              <option value="Roberto Silva">Roberto Silva (PF)</option>
+              <option value="Patricia Alves">Patricia Alves (PF)</option>
+              <option value="Corretora Silva">Corretora Silva (PJ)</option>
+              <option value="Sind. Trabalhadores">Sind. Trabalhadores</option>
+            </select>
+          </div>
+        </div>
+        <div class="info-box" style="margin-top:8px;">
+          💡 Se selecionar "Todos deste tipo", a tabela valerá para todos os vendedores daquele perfil. Se selecionar um específico, prevalecerá apenas para ele.
+        </div>
+      </div>
+
+      <!-- Step 3: Preços -->
+      <div class="wizard-panel" id="wpanel-3">
+        <div class="info-box" style="margin-bottom:16px;">
+          <strong>Produto selecionado:</strong> <span id="nt-prod-nome-step3">—</span> · <strong>Preço Net:</strong> <span id="nt-net-step3" style="color:var(--teal-dark);font-weight:700;">—</span>
+        </div>
+        <div class="form-row cols-2">
+          <div class="form-group"><label>Preço Mínimo de Venda (R$)</label><input type="number" id="nt-preco-min" placeholder="0,00" oninput="calcTabelaComissao()"></div>
+          <div class="form-group"><label>Preço Máximo de Venda (R$)</label><input type="number" id="nt-preco-max" placeholder="0,00" oninput="calcTabelaComissao()"></div>
+        </div>
+        <div class="form-row cols-2">
+          <div class="form-group"><label style="color:var(--success);">Comissão Mínima (%)</label><input type="text" id="nt-com-min" readonly style="background:#e8f5f0;font-weight:700;color:var(--success);"></div>
+          <div class="form-group"><label style="color:var(--teal-dark);">Comissão Máxima (%)</label><input type="text" id="nt-com-max" readonly style="background:var(--teal-pale);font-weight:700;color:var(--teal-dark);"></div>
+        </div>
+        <div id="nt-calc-preview" class="commission-highlight" style="margin-top:8px;font-size:13px;">
+          Preencha os preços para calcular as faixas de comissão
+        </div>
+      </div>
+
+      <!-- Step 4: Confirmar -->
+      <div class="wizard-panel" id="wpanel-4">
+        <div style="background:var(--gray-50);border-radius:var(--radius);padding:20px;">
+          <div class="card-title" style="margin-bottom:16px;">📋 Resumo da Nova Tabela</div>
+          <table style="width:100%;border-collapse:collapse;">
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Produto:</td><td id="conf-produto" style="font-weight:700;"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Preço Net:</td><td id="conf-net" style="font-weight:700;color:var(--teal-accent);"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Vendedor:</td><td id="conf-vendedor" style="font-weight:700;"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Preço Mín. Venda:</td><td id="conf-min" style="font-weight:700;"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Preço Máx. Venda:</td><td id="conf-max" style="font-weight:700;"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Comissão Mín.:</td><td id="conf-com-min" style="font-weight:700;color:var(--success);"></td></tr>
+            <tr><td style="padding:8px 0;color:var(--text-secondary);font-size:13px;">Comissão Máx.:</td><td id="conf-com-max" style="font-weight:700;color:var(--teal-dark);"></td></tr>
+          </table>
+        </div>
+        <div class="info-box" style="margin-top:16px;">
+          ✅ Após salvar, os vendedores autorizados verão este produto em seu painel com os preços e comissões configurados.
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-nova-tabela')">Cancelar</button>
+      <button class="btn btn-secondary" id="btn-step-back" style="display:none;" onclick="stepBack()">← Voltar</button>
+      <button class="btn btn-primary" id="btn-step-next" onclick="stepNext()">Próximo →</button>
+      <button class="btn btn-success" id="btn-step-save" style="display:none;" onclick="salvarTabela()">💾 Salvar Tabela</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Vendedor (admin only) -->
 <div class="modal-overlay" id="modal-vendedor">
   <div class="modal" style="width:760px;">
-    <div class="modal-header">
-      <h3>🧑‍💼 Cadastrar Vendedor</h3>
-      <button class="close-btn" onclick="closeModal('modal-vendedor')">×</button>
-    </div>
+    <div class="modal-header"><h3>🧑‍💼 Cadastrar Vendedor</h3><button class="close-btn" onclick="closeModal('modal-vendedor')">×</button></div>
     <div class="modal-body">
       <div class="form-group" style="margin-bottom:20px;">
         <label>Tipo de Vendedor</label>
@@ -1442,6 +1193,12 @@ select option { padding:8px; }
         </div>
         <div class="form-group"><label>Chave PIX</label><input type="text" placeholder="CPF, CNPJ, e-mail ou chave aleatória"></div>
       </fieldset>
+      <fieldset><legend>Produtos Autorizados & Condições Comerciais</legend>
+        <div class="info-box" style="margin-bottom:16px;font-size:12px;">
+          Selecione quais produtos este vendedor poderá comercializar. Os preços net e comissões são definidos na tabela de preços de cada produto.
+        </div>
+        <div id="prod-autorizados-list" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;"></div>
+      </fieldset>
       <fieldset><legend>Senha de Acesso ao Portal</legend>
         <div class="form-row cols-2">
           <div class="form-group"><label>Senha</label><input type="password" placeholder="Mín. 8 caracteres"></div>
@@ -1449,14 +1206,11 @@ select option { padding:8px; }
         </div>
       </fieldset>
       <fieldset><legend>Upload de Documentos Obrigatórios</legend>
-        <div class="info-box" style="margin-bottom:12px;font-size:12px;">
-          Documentos exigidos conforme ficha cadastral WeLife: Cartão CNPJ, Contrato Social, RG/CPF dos sócios, Comprovante bancário e Ficha cadastral assinada.
-        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">FICHA CADASTRAL</div><div class="upload-area"><div>📄</div><p>Clique ou arraste o arquivo aqui</p></div></div>
-          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">CARTÃO CNPJ / CPF</div><div class="upload-area"><div>📄</div><p>Clique ou arraste o arquivo aqui</p></div></div>
-          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">RG / CNH</div><div class="upload-area"><div>📄</div><p>Clique ou arraste o arquivo aqui</p></div></div>
-          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">COMPROVANTE BANCÁRIO</div><div class="upload-area"><div>📄</div><p>Clique ou arraste o arquivo aqui</p></div></div>
+          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">FICHA CADASTRAL</div><div class="upload-area"><div>📄</div><p>Clique ou arraste</p></div></div>
+          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">CARTÃO CNPJ / CPF</div><div class="upload-area"><div>📄</div><p>Clique ou arraste</p></div></div>
+          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">RG / CNH</div><div class="upload-area"><div>📄</div><p>Clique ou arraste</p></div></div>
+          <div><div style="font-size:12px;font-weight:600;margin-bottom:6px;color:var(--text-secondary);">COMPROVANTE BANCÁRIO</div><div class="upload-area"><div>📄</div><p>Clique ou arraste</p></div></div>
         </div>
       </fieldset>
     </div>
@@ -1467,14 +1221,12 @@ select option { padding:8px; }
   </div>
 </div>
 
-<!-- Modal: Usuário -->
+<!-- Modal: Usuário (admin only) -->
 <div class="modal-overlay" id="modal-usuario">
   <div class="modal" style="width:520px;">
-    <div class="modal-header">
-      <h3>👤 Novo Usuário Interno</h3>
-      <button class="close-btn" onclick="closeModal('modal-usuario')">×</button>
-    </div>
+    <div class="modal-header"><h3>👤 Novo Usuário Interno</h3><button class="close-btn" onclick="closeModal('modal-usuario')">×</button></div>
     <div class="modal-body">
+      <div class="danger-box" style="margin-bottom:16px;">⚠️ Usuários internos têm acesso ao painel administrativo WeLife. Este cadastro NÃO é para vendedores PF/PJ.</div>
       <div class="form-row cols-2">
         <div class="form-group"><label>Nome Completo</label><input type="text"></div>
         <div class="form-group"><label>E-mail</label><input type="email"></div>
@@ -1485,12 +1237,8 @@ select option { padding:8px; }
       </div>
       <div class="form-group"><label>Perfil de Acesso</label>
         <select>
-          <option>Super Admin</option>
-          <option>Financeiro</option>
-          <option>Operacional</option>
-          <option>Comercial</option>
-          <option>Suporte</option>
-          <option>Somente Leitura</option>
+          <option>Super Admin</option><option>Financeiro</option><option>Operacional</option>
+          <option>Comercial</option><option>Suporte</option><option>Somente Leitura</option>
         </select>
       </div>
       <div class="form-row cols-2">
@@ -1509,6 +1257,45 @@ select option { padding:8px; }
 <div class="toast" id="toast"></div>
 
 <script>
+// ═══════════════════════════════════════
+// BANCO DE DADOS (em memória + localStorage)
+// ═══════════════════════════════════════
+const DB = {
+  produtos: [
+    { id:1, nome:'Saúde Protegida', icone:'🏥', desc:'Telemedicina 24h · Plano Família', net:62, cor:'var(--teal-accent)', beneficios:'Telemedicina, consultas, exames' },
+    { id:2, nome:'Odonto', icone:'🦷', desc:'Plano Odontológico Individual', net:22, cor:'var(--info)', beneficios:'Consultas, limpeza, ortodontia' },
+    { id:3, nome:'Seguro de Vida', icone:'🛡️', desc:'Individual · Morte e invalidez', net:85, cor:'var(--success)', beneficios:'Morte, invalidez permanente' }
+  ],
+  tabelas: [
+    { id:1, produtoId:1, produtoNome:'Saúde Protegida', tipoVendedor:'Corretor PJ', vendedorEspecifico:'', net:62, minVenda:75, maxVenda:99.90, comMin:'19%', comMax:'38%' },
+    { id:2, produtoId:1, produtoNome:'Saúde Protegida', tipoVendedor:'Vendedor PF', vendedorEspecifico:'', net:62, minVenda:79.90, maxVenda:99.90, comMin:'22%', comMax:'38%' },
+    { id:3, produtoId:2, produtoNome:'Odonto', tipoVendedor:'Corretor PJ', vendedorEspecifico:'', net:22, minVenda:29.90, maxVenda:44.90, comMin:'26%', comMax:'51%' },
+    { id:4, produtoId:3, produtoNome:'Seguro de Vida', tipoVendedor:'Corretor PJ', vendedorEspecifico:'', net:85, minVenda:99.90, maxVenda:149.90, comMin:'15%', comMax:'43%' }
+  ],
+  vendedores: {
+    vendedor_pf: { id:'RS', nome:'Roberto Silva', tipo:'Vendedor PF', produtosIds:[1,2] },
+    vendedor_pj: { id:'CS', nome:'Corretora Silva Ltda', tipo:'Corretor PJ', produtosIds:[1,2,3] }
+  }
+};
+
+function saveDB() {
+  try { localStorage.setItem('welife_db', JSON.stringify(DB)); } catch(e){}
+}
+
+function loadDB() {
+  try {
+    const saved = localStorage.getItem('welife_db');
+    if (saved) {
+      const d = JSON.parse(saved);
+      if (d.produtos) DB.produtos = d.produtos;
+      if (d.tabelas) DB.tabelas = d.tabelas;
+    }
+  } catch(e){}
+}
+
+// ═══════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════
 let currentRole = 'admin';
 let currentUser = { name:'Administrador', role:'Super Admin · WeLife', initials:'AD' };
 
@@ -1517,57 +1304,289 @@ function setRole(role, el) {
   document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   const lbl = document.getElementById('login-label');
-  if(role === 'admin') lbl.textContent = 'CPF / CNPJ';
-  else if(role === 'vendedor_pf') lbl.textContent = 'CPF';
+  if (role === 'admin') lbl.textContent = 'CPF / CNPJ';
+  else if (role === 'vendedor_pf') lbl.textContent = 'CPF';
   else lbl.textContent = 'CNPJ';
 }
 
 function doLogin() {
-  const doc = document.getElementById('login-doc').value;
   const pw = document.getElementById('login-pw').value;
-  if(!pw) { alert('Informe a senha para continuar.'); return; }
+  if (!pw) { alert('Informe a senha para continuar.'); return; }
 
-  // ✏️ ALTERE AQUI: coloque os usuários e senhas que você quer aceitar
-  const usuarios = [
-    { doc: '000.000.000-00', senha: 'admin123', role: 'admin', name: 'Administrador WeLife', roleLabel: 'Super Admin · WeLife', initials: 'AD' },
-    { doc: '111.111.111-11', senha: 'vendedor1', role: 'vendedor_pf', name: 'Roberto Silva', roleLabel: 'Vendedor · Pessoa Física', initials: 'RS' },
-    { doc: '22.222.222/0001-22', senha: 'corretora1', role: 'vendedor_pj', name: 'Corretora Silva', roleLabel: 'Corretor · Pessoa Jurídica', initials: 'CS' },
-  ];
-
-  const usuario = usuarios.find(u => u.doc === doc && u.senha === pw && u.role === currentRole);
-
-  if (!usuario) {
-    alert('Usuário ou senha incorretos. Verifique os dados e tente novamente.');
-    return;
+  if (currentRole === 'vendedor_pf') {
+    currentUser = { name:'Roberto Silva', role:'Vendedor · Pessoa Física', initials:'RS' };
+  } else if (currentRole === 'vendedor_pj') {
+    currentUser = { name:'Corretora Silva Ltda', role:'Corretor · Pessoa Jurídica', initials:'CS' };
+  } else {
+    currentUser = { name:'Administrador WeLife', role:'Super Admin · WeLife', initials:'AD' };
   }
-
-  currentUser = { name: usuario.name, role: usuario.roleLabel, initials: usuario.initials };
 
   document.getElementById('sidebar-avatar').textContent = currentUser.initials;
   document.getElementById('sidebar-name').textContent = currentUser.name;
   document.getElementById('sidebar-role').textContent = currentUser.role;
 
+  applyRoleUI();
+  renderDashboard();
+  renderProdutos();
+  renderTabelas();
+
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
+  navigate('inicio', document.querySelector('.nav-item'));
   showToast('Bem-vindo ao Portal WeLife! 👋');
 }
 
 function doLogout() {
   document.getElementById('app').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
+  document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('.role-btn').classList.add('active');
+  currentRole = 'admin';
+  document.getElementById('login-pw').value = '';
 }
 
+// ═══════════════════════════════════════
+// ROLE-BASED UI
+// ═══════════════════════════════════════
+function applyRoleUI() {
+  const app = document.getElementById('app');
+  // Reset
+  app.removeAttribute('data-role');
+  document.querySelectorAll('.admin-nav').forEach(el => el.style.display = '');
+  document.querySelectorAll('.admin-btn').forEach(el => el.style.display = '');
+  document.querySelectorAll('.admin-th').forEach(el => el.style.display = '');
+  document.querySelectorAll('.admin-td').forEach(el => el.style.display = '');
+  document.querySelectorAll('.admin-field').forEach(el => el.style.display = '');
+
+  if (currentRole === 'admin') {
+    app.dataset.role = 'admin';
+    document.getElementById('stats-admin').style.display = 'block';
+    document.getElementById('stats-vendedor').style.display = 'none';
+    document.getElementById('charts-admin').style.display = 'block';
+    document.getElementById('vendedor-produtos-dash').style.display = 'none';
+    document.getElementById('comissoes-admin').style.display = 'block';
+    document.getElementById('comissoes-vendedor').style.display = 'none';
+    document.getElementById('vendedor-produtos-aviso').style.display = 'none';
+    document.getElementById('alerts-bar').style.display = 'flex';
+    document.getElementById('btn-novo-produto').style.display = 'inline-flex';
+    document.getElementById('btn-nova-tabela').style.display = 'inline-flex';
+    document.getElementById('dash-title').textContent = 'Dashboard Geral';
+    document.getElementById('dash-subtitle').textContent = 'Visão consolidada de todos os vendedores · Atualizado agora';
+    document.getElementById('cotacoes-subtitle').textContent = 'Todas as cotações do sistema';
+    document.getElementById('propostas-subtitle').textContent = 'Todas as propostas do sistema';
+    document.getElementById('contratos-subtitle').textContent = 'Todos os contratos · Gestão global';
+    document.getElementById('comissoes-subtitle').textContent = 'Comissões a pagar a todos os vendedores';
+    document.getElementById('dash-role-badge').innerHTML = '<div class="role-indicator admin">⚙️ Administrador WeLife</div>';
+    // show badge
+    document.getElementById('stat-contratos').textContent = '1.284';
+    document.getElementById('stat-receita').textContent = 'R$ 287k';
+    document.getElementById('stat-comissoes').textContent = 'R$ 24.6k';
+
+  } else {
+    // Vendedor PF or PJ
+    document.querySelectorAll('.admin-nav').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.admin-btn').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.admin-th').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.admin-td').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.admin-field').forEach(el => el.style.display = 'none');
+    document.getElementById('stats-admin').style.display = 'none';
+    document.getElementById('stats-vendedor').style.display = 'block';
+    document.getElementById('charts-admin').style.display = 'none';
+    document.getElementById('vendedor-produtos-dash').style.display = 'block';
+    document.getElementById('comissoes-admin').style.display = 'none';
+    document.getElementById('comissoes-vendedor').style.display = 'block';
+    document.getElementById('vendedor-produtos-aviso').style.display = 'block';
+    document.getElementById('btn-novo-produto').style.display = 'none';
+    document.getElementById('btn-nova-tabela').style.display = 'none';
+    // Alerts: vendedor só vê as suas
+    const alertsBar = document.getElementById('alerts-bar');
+    alertsBar.style.display = 'flex';
+    document.getElementById('alert-comissoes').textContent = '💸 R$ 4.2k — sua comissão pendente';
+    // Hide admin-only alerts
+    document.querySelectorAll('.alert-chip.warn, .alert-chip.danger').forEach((chip, i) => {
+      if (i < 2) chip.style.display = 'none';
+    });
+
+    if (currentRole === 'vendedor_pf') {
+      document.getElementById('dash-title').textContent = 'Meu Dashboard';
+      document.getElementById('dash-subtitle').textContent = 'Roberto Silva · Vendedor PF · Dados individuais';
+      document.getElementById('cotacoes-subtitle').textContent = 'Minhas cotações';
+      document.getElementById('propostas-subtitle').textContent = 'Minhas propostas';
+      document.getElementById('contratos-subtitle').textContent = 'Meus contratos';
+      document.getElementById('comissoes-subtitle').textContent = 'Meu extrato de comissões';
+      document.getElementById('dash-role-badge').innerHTML = '<div class="role-indicator pf">👤 Vendedor Pessoa Física</div>';
+    } else {
+      document.getElementById('dash-title').textContent = 'Meu Dashboard';
+      document.getElementById('dash-subtitle').textContent = 'Corretora Silva Ltda · Dados da empresa';
+      document.getElementById('cotacoes-subtitle').textContent = 'Minhas cotações';
+      document.getElementById('propostas-subtitle').textContent = 'Minhas propostas';
+      document.getElementById('contratos-subtitle').textContent = 'Meus contratos';
+      document.getElementById('comissoes-subtitle').textContent = 'Meu extrato de comissões';
+      document.getElementById('dash-role-badge').innerHTML = '<div class="role-indicator pj">🏢 Corretor PJ</div>';
+    }
+  }
+}
+
+// ═══════════════════════════════════════
+// RENDER PRODUTOS
+// ═══════════════════════════════════════
+function renderProdutos() {
+  const vendedor = DB.vendedores[currentRole];
+  let produtos = DB.produtos;
+
+  // Vendedor só vê produtos autorizados
+  if (currentRole !== 'admin' && vendedor) {
+    produtos = DB.produtos.filter(p => vendedor.produtosIds.includes(p.id));
+  }
+
+  // Grid de cards
+  const grid = document.getElementById('produtos-grid');
+  grid.innerHTML = '';
+  produtos.forEach(p => {
+    const tabelasDoP = DB.tabelas.filter(t => t.produtoId === p.id);
+    const adminActions = currentRole === 'admin'
+      ? `<button class="btn btn-secondary btn-sm" onclick="openModal('modal-produto')">✏️ Editar</button>
+         <button class="btn btn-secondary btn-sm" onclick="openModal('modal-nova-tabela');onNtProdutoChange()">📊 + Tabela</button>`
+      : `<button class="btn btn-primary btn-sm" onclick="navigate('cotacoes',null)">+ Nova Cotação</button>`;
+
+    const minVenda = tabelasDoP.length > 0 ? tabelasDoP.map(t=>t.minVenda).sort((a,b)=>a-b)[0] : '—';
+    const maxVenda = tabelasDoP.length > 0 ? tabelasDoP.map(t=>t.maxVenda).sort((a,b)=>b-a)[0] : '—';
+    const comMax = tabelasDoP.length > 0 ? tabelasDoP[0].comMax : '—';
+
+    grid.innerHTML += `
+      <div class="card" style="border-top:4px solid ${p.cor};">
+        <div style="font-size:28px;margin-bottom:8px;">${p.icone}</div>
+        <div style="font-size:15px;font-weight:800;">${p.nome}</div>
+        <div style="font-size:12px;color:var(--text-light);margin:4px 0 12px;">${p.desc}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div class="net-badge product-card" style="border:none;background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
+            <div style="font-size:10px;color:var(--text-light);">Preço Net</div>
+            <div style="font-size:15px;font-weight:800;color:${p.cor};">R$${p.net}</div>
+          </div>
+          <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:8px;text-align:center;">
+            <div style="font-size:10px;color:var(--text-light);">Faixa de Venda</div>
+            <div style="font-size:13px;font-weight:800;">R$${minVenda}–R$${maxVenda}</div>
+          </div>
+        </div>
+        <div class="commission-highlight" style="font-size:12px;margin-bottom:12px;">
+          <strong>Comissão máx: ${comMax}</strong> sobre o spread
+        </div>
+        <div style="display:flex;gap:8px;">${adminActions}</div>
+      </div>`;
+  });
+
+  // Vendedor dashboard product list
+  if (currentRole !== 'admin') {
+    const vList = document.getElementById('vendedor-prod-list');
+    vList.innerHTML = '';
+    produtos.forEach(p => {
+      const minT = DB.tabelas.find(t => t.produtoId === p.id);
+      vList.innerHTML += `
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--gray-100);">
+          <div style="font-size:24px;">${p.icone}</div>
+          <div style="flex:1;">
+            <div style="font-weight:700;">${p.nome}</div>
+            <div style="font-size:12px;color:var(--text-light);">${p.desc}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;color:var(--text-light);">Net: <strong style="color:var(--teal-dark);">R$${p.net}</strong></div>
+            ${minT ? `<div style="font-size:11px;color:var(--text-light);">Comissão: <strong style="color:var(--success);">${minT.comMin}–${minT.comMax}</strong></div>` : ''}
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="navigate('cotacoes',null)">Cotar</button>
+        </div>`;
+    });
+  }
+
+  // Produtos autorizados no modal de vendedor
+  const pList = document.getElementById('prod-autorizados-list');
+  if (pList) {
+    pList.innerHTML = '';
+    DB.produtos.forEach(p => {
+      pList.innerHTML += `
+        <label style="display:flex;align-items:center;gap:10px;padding:10px;border:1.5px solid var(--gray-200);border-radius:var(--radius-sm);cursor:pointer;background:var(--gray-50);">
+          <input type="checkbox" style="width:16px;height:16px;accent-color:var(--teal-accent);">
+          <div><div style="font-weight:700;">${p.icone} ${p.nome}</div><div style="font-size:11px;color:var(--text-light);">Net: R$${p.net}</div></div>
+        </label>`;
+    });
+  }
+
+  // Select produto no modal cotação
+  const cotProduto = document.getElementById('cot-produto');
+  if (cotProduto) {
+    cotProduto.innerHTML = '<option value="">Selecione...</option>';
+    produtos.forEach(p => {
+      cotProduto.innerHTML += `<option value="${p.id}">${p.icone} ${p.nome} (Net: R$${p.net})</option>`;
+    });
+  }
+
+  // Select produto modal nova tabela
+  const ntProduto = document.getElementById('nt-produto');
+  if (ntProduto) {
+    ntProduto.innerHTML = '<option value="">-- Selecione um produto existente --</option>';
+    DB.produtos.forEach(p => {
+      ntProduto.innerHTML += `<option value="${p.id}">${p.icone} ${p.nome} (Net: R$${p.net})</option>`;
+    });
+  }
+}
+
+// ═══════════════════════════════════════
+// RENDER TABELAS
+// ═══════════════════════════════════════
+function renderTabelas() {
+  const tbody = document.getElementById('tabelas-tbody');
+  tbody.innerHTML = '';
+  DB.tabelas.forEach(t => {
+    const badgeClass = t.tipoVendedor.includes('PJ') || t.tipoVendedor.includes('Corretor') ? 'badge-info' : 'badge-teal';
+    const adminActions = currentRole === 'admin'
+      ? `<button class="btn btn-secondary btn-sm" onclick="editTabela(${t.id})">Editar</button>
+         <button class="btn btn-danger btn-sm" onclick="delTabela(${t.id})">🗑</button>`
+      : `<span style="font-size:12px;color:var(--text-light);">Somente leitura</span>`;
+    tbody.innerHTML += `
+      <tr>
+        <td>${t.produtoNome}</td>
+        <td><span class="badge ${badgeClass}">${t.tipoVendedor}</span>${t.vendedorEspecifico ? ` <span class="tag">${t.vendedorEspecifico}</span>` : ''}</td>
+        <td>R$ ${t.net.toFixed(2)}</td>
+        <td>R$ ${t.minVenda.toFixed(2)}</td>
+        <td>R$ ${t.maxVenda.toFixed(2)}</td>
+        <td><span class="badge badge-gray">${t.comMin}</span></td>
+        <td><span class="badge badge-success">${t.comMax}</span></td>
+        <td>${adminActions}</td>
+      </tr>`;
+  });
+
+  // Esconde botão de ação se não for admin
+  if (currentRole !== 'admin') {
+    document.getElementById('tabelas-card').querySelector('.card-header').style.justifyContent = 'flex-start';
+  }
+}
+
+function editTabela(id) { showToast('Editando tabela #'+id+' — em desenvolvimento 🔧'); }
+function delTabela(id) {
+  if (confirm('Remover esta tabela?')) {
+    DB.tabelas = DB.tabelas.filter(t => t.id !== id);
+    saveDB();
+    renderTabelas();
+    showToast('Tabela removida! ✅');
+  }
+}
+
+// ═══════════════════════════════════════
+// RENDER DASHBOARD
+// ═══════════════════════════════════════
+function renderDashboard() {}
+
+// ═══════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════
 function navigate(id, el) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  
   const sec = document.getElementById('s-' + id);
-  if(sec) sec.classList.add('active');
-  if(el) el.classList.add('active');
-  
+  if (sec) sec.classList.add('active');
+  if (el) el.classList.add('active');
   const titles = {
     inicio:'Início · Dashboard', produtos:'Produtos', cotacoes:'Cotações',
-    propostas:'Propostas', contratos:'Contratos', financeiro:'Financeiro',
+    propostas:'Propostas', contratos:'Contratos', financeiro:'Financeiro · Receita Mensal',
     producao:'Relatório de Produção', comissoes:'Comissões', usuarios:'Usuários',
     vendedores:'Vendedores', material:'Material de Apoio', atendimento:'Atendimento',
     clientes:'CRM Clientes', integracoes:'Integrações', configuracoes:'Configurações'
@@ -1576,22 +1595,210 @@ function navigate(id, el) {
 }
 
 function switchTab(section, tabId, el) {
-  const panels = document.querySelectorAll(`#s-${section} .tab-panel`);
-  panels.forEach(p => p.classList.remove('active'));
+  document.querySelectorAll(`#s-${section} .tab-panel`).forEach(p => p.classList.remove('active'));
   document.getElementById(tabId).classList.add('active');
-  const tabs = document.querySelectorAll(`#s-${section} .tab`);
-  tabs.forEach(t => t.classList.remove('active'));
+  document.querySelectorAll(`#s-${section} .tab`).forEach(t => t.classList.remove('active'));
   el.classList.add('active');
 }
 
+// ═══════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════
 function openModal(id) {
   document.getElementById(id).classList.add('open');
-  if(id === 'modal-cotacao') calcComissao();
+  if (id === 'modal-cotacao') { onProdutoChange(); }
+  if (id === 'modal-nova-tabela') { goStep(1); renderProdutos(); }
 }
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove('open');
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+// ═══════════════════════════════════════
+// COTAÇÃO: CÁLCULO
+// ═══════════════════════════════════════
+function onProdutoChange() {
+  const selId = parseInt(document.getElementById('cot-produto').value);
+  const prod = DB.produtos.find(p => p.id === selId);
+  if (!prod) { document.getElementById('preco-net').value = ''; return; }
+  document.getElementById('preco-net').value = prod.net;
+
+  // Busca tabela do vendedor
+  const tipoLabel = currentRole === 'vendedor_pj' ? 'Corretor PJ' : (currentRole === 'vendedor_pf' ? 'Vendedor PF' : '');
+  const tabela = DB.tabelas.find(t => t.produtoId === prod.id && (currentRole === 'admin' || t.tipoVendedor.includes(tipoLabel.split(' ')[0])));
+  const limites = document.getElementById('cot-limites');
+  if (tabela && currentRole !== 'admin') {
+    limites.style.display = 'block';
+    limites.innerHTML = `⚠️ Faixa de preço permitida: <strong>R$${tabela.minVenda}</strong> a <strong>R$${tabela.maxVenda}</strong> · Comissão: <strong>${tabela.comMin}</strong> a <strong>${tabela.comMax}</strong>`;
+    document.getElementById('preco-cobrado').min = tabela.minVenda;
+    document.getElementById('preco-cobrado').max = tabela.maxVenda;
+  } else {
+    limites.style.display = 'none';
+  }
+  calcComissao();
 }
+
+function calcComissao() {
+  const net = parseFloat(document.getElementById('preco-net').value) || 0;
+  const cobrado = parseFloat(document.getElementById('preco-cobrado').value) || 0;
+  const vidas = parseInt(document.getElementById('num-vidas').value) || 1;
+  if (!net || !cobrado) return;
+  const spread = Math.max(0, cobrado - net);
+  const perc = cobrado > 0 ? ((spread / cobrado) * 100).toFixed(1) : 0;
+  const total = (cobrado * vidas).toFixed(2);
+  const comissao = (spread * vidas).toFixed(2);
+  document.getElementById('total-cotacao').value = total;
+  document.getElementById('perc-comissao').value = perc + '%';
+  document.getElementById('minha-comissao').value = 'R$ ' + comissao;
+  document.getElementById('comissao-display').innerHTML =
+    `💡 Para <strong>${vidas} vida(s)</strong>: Total ao cliente <strong>R$ ${total}</strong> · Spread/vida <strong>R$ ${spread.toFixed(2)}</strong> · <span style="color:var(--success);font-weight:700;">Comissão total: R$ ${comissao}</span>`;
+}
+
+// ═══════════════════════════════════════
+// SALVAR PRODUTO
+// ═══════════════════════════════════════
+function salvarProduto() {
+  const nome = document.getElementById('np-nome').value.trim();
+  const icone = document.getElementById('np-icone').value;
+  const desc = document.getElementById('np-desc').value.trim();
+  const net = parseFloat(document.getElementById('np-net').value);
+  const cor = document.getElementById('np-cor').value;
+  if (!nome || !net) { alert('Preencha nome e preço net!'); return; }
+  const newP = { id: Date.now(), nome, icone, desc: desc || nome, net, cor, beneficios: document.getElementById('np-beneficios').value };
+  DB.produtos.push(newP);
+  saveDB();
+  closeModal('modal-produto');
+  renderProdutos();
+  renderTabelas();
+  showToast(`Produto "${nome}" criado! Agora crie a tabela de preços. ✅`);
+  // Limpa form
+  document.getElementById('np-nome').value = '';
+  document.getElementById('np-desc').value = '';
+  document.getElementById('np-net').value = '';
+}
+
+// ═══════════════════════════════════════
+// WIZARD NOVA TABELA
+// ═══════════════════════════════════════
+let currentStep = 1;
+
+function goStep(step) {
+  currentStep = step;
+  for (let i=1; i<=4; i++) {
+    const panel = document.getElementById('wpanel-'+i);
+    const stepEl = document.getElementById('wstep-'+i);
+    if (!panel || !stepEl) continue;
+    panel.classList.toggle('active', i === step);
+    stepEl.classList.remove('active', 'done');
+    if (i === step) stepEl.classList.add('active');
+    else if (i < step) stepEl.classList.add('done');
+  }
+  document.getElementById('btn-step-back').style.display = step > 1 ? 'inline-flex' : 'none';
+  document.getElementById('btn-step-next').style.display = step < 4 ? 'inline-flex' : 'none';
+  document.getElementById('btn-step-save').style.display = step === 4 ? 'inline-flex' : 'none';
+  if (step === 3) updateStep3Info();
+  if (step === 4) updateConfirm();
+}
+
+function stepNext() {
+  if (currentStep === 1) {
+    const pid = document.getElementById('nt-produto').value;
+    if (!pid) { showToast('⚠️ Selecione um produto para continuar!'); return; }
+  }
+  if (currentStep === 3) {
+    const min = parseFloat(document.getElementById('nt-preco-min').value);
+    const max = parseFloat(document.getElementById('nt-preco-max').value);
+    if (!min || !max || min >= max) { showToast('⚠️ Defina preços mínimo e máximo válidos!'); return; }
+  }
+  if (currentStep < 4) goStep(currentStep + 1);
+}
+
+function stepBack() { if (currentStep > 1) goStep(currentStep - 1); }
+
+function onNtProdutoChange() {
+  const pid = parseInt(document.getElementById('nt-produto').value);
+  const prod = DB.produtos.find(p => p.id === pid);
+  const info = document.getElementById('nt-prod-info');
+  if (prod) {
+    info.style.display = 'block';
+    info.innerHTML = `${prod.icone} <strong>${prod.nome}</strong> · Preço Net: <strong>R$ ${prod.net.toFixed(2)}</strong> · ${prod.desc}`;
+  } else {
+    info.style.display = 'none';
+  }
+}
+
+function updateStep3Info() {
+  const pid = parseInt(document.getElementById('nt-produto').value);
+  const prod = DB.produtos.find(p => p.id === pid);
+  if (prod) {
+    document.getElementById('nt-prod-nome-step3').textContent = `${prod.icone} ${prod.nome}`;
+    document.getElementById('nt-net-step3').textContent = `R$ ${prod.net.toFixed(2)}`;
+  }
+  calcTabelaComissao();
+}
+
+function calcTabelaComissao() {
+  const pid = parseInt(document.getElementById('nt-produto').value);
+  const prod = DB.produtos.find(p => p.id === pid);
+  if (!prod) return;
+  const net = prod.net;
+  const min = parseFloat(document.getElementById('nt-preco-min').value) || 0;
+  const max = parseFloat(document.getElementById('nt-preco-max').value) || 0;
+  if (min > 0 && max > min) {
+    const comMin = min > net ? (((min-net)/min)*100).toFixed(1)+'%' : '0%';
+    const comMax = max > net ? (((max-net)/max)*100).toFixed(1)+'%' : '0%';
+    document.getElementById('nt-com-min').value = comMin;
+    document.getElementById('nt-com-max').value = comMax;
+    document.getElementById('nt-calc-preview').innerHTML =
+      `💡 Com preço mínimo de <strong>R$${min}</strong>: comissão de <strong>${comMin}</strong> · Com preço máximo de <strong>R$${max}</strong>: comissão de <strong>${comMax}</strong>`;
+  }
+}
+
+function updateConfirm() {
+  const pid = parseInt(document.getElementById('nt-produto').value);
+  const prod = DB.produtos.find(p => p.id === pid);
+  const tipoV = document.getElementById('nt-tipo-vendedor');
+  const espV = document.getElementById('nt-vendedor-especifico');
+  document.getElementById('conf-produto').textContent = prod ? `${prod.icone} ${prod.nome}` : '—';
+  document.getElementById('conf-net').textContent = prod ? `R$ ${prod.net.toFixed(2)}` : '—';
+  document.getElementById('conf-vendedor').textContent = (espV.value || tipoV.options[tipoV.selectedIndex].text);
+  document.getElementById('conf-min').textContent = `R$ ${document.getElementById('nt-preco-min').value}`;
+  document.getElementById('conf-max').textContent = `R$ ${document.getElementById('nt-preco-max').value}`;
+  document.getElementById('conf-com-min').textContent = document.getElementById('nt-com-min').value;
+  document.getElementById('conf-com-max').textContent = document.getElementById('nt-com-max').value;
+}
+
+function salvarTabela() {
+  const pid = parseInt(document.getElementById('nt-produto').value);
+  const prod = DB.produtos.find(p => p.id === pid);
+  const tipoV = document.getElementById('nt-tipo-vendedor');
+  const espV = document.getElementById('nt-vendedor-especifico').value;
+  const min = parseFloat(document.getElementById('nt-preco-min').value);
+  const max = parseFloat(document.getElementById('nt-preco-max').value);
+  const tipoLabel = tipoV.options[tipoV.selectedIndex].text.replace(/[👤🏢🤝]/g,'').trim();
+
+  const nova = {
+    id: Date.now(),
+    produtoId: pid,
+    produtoNome: prod.nome,
+    tipoVendedor: tipoLabel,
+    vendedorEspecifico: espV,
+    net: prod.net,
+    minVenda: min,
+    maxVenda: max,
+    comMin: document.getElementById('nt-com-min').value,
+    comMax: document.getElementById('nt-com-max').value
+  };
+  DB.tabelas.push(nova);
+  saveDB();
+  closeModal('modal-nova-tabela');
+  renderTabelas();
+  showToast(`Tabela criada para ${prod.nome} · ${tipoLabel} ✅`);
+  goStep(1);
+}
+
+// ═══════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════
+function openWA() { window.open('https://wa.me/5511976906275?text=Olá! Preciso de suporte no Portal WeLife.','_blank'); }
 
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -1600,40 +1807,8 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 4000);
 }
 
-function openWA() {
-  window.open('https://wa.me/5511976906275?text=Olá! Preciso de suporte no Portal WeLife.','_blank');
-}
-
-function calcComissao() {
-  const net = parseFloat(document.getElementById('preco-net').value) || 62;
-  const cobrado = parseFloat(document.getElementById('preco-cobrado').value) || 89.90;
-  const vidas = parseInt(document.getElementById('num-vidas').value) || 1;
-  
-  const total = (cobrado * vidas).toFixed(2);
-  const spread = cobrado - net;
-  const perc = spread > 0 ? ((spread / cobrado) * 100).toFixed(1) : 0;
-  const comissao = (spread * vidas).toFixed(2);
-  
-  document.getElementById('total-cotacao').value = total;
-  document.getElementById('perc-comissao').value = perc + '%';
-  
-  const display = document.getElementById('comissao-display');
-  if(spread > 0) {
-    display.innerHTML = `🤝 Comissão: <strong>R$ ${comissao}</strong> (${perc}% sobre R$ ${total}) · Net: R$ ${(net*vidas).toFixed(2)} · Spread: R$ ${(spread*vidas).toFixed(2)}`;
-  } else {
-    display.innerHTML = '⚠️ Preço cobrado não pode ser inferior ao preço net de R$ ' + net.toFixed(2);
-  }
-}
-
-// Close modal clicking outside
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', function(e) {
-    if(e.target === this) this.classList.remove('open');
-  });
-});
-
 // Init
-document.getElementById('login-pw').addEventListener('keypress', e => { if(e.key === 'Enter') doLogin(); });
+loadDB();
 </script>
 </body>
 </html>
