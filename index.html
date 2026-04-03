@@ -1526,19 +1526,27 @@ function doLogin() {
   const doc = document.getElementById('login-doc').value;
   const pw = document.getElementById('login-pw').value;
   if(!pw) { alert('Informe a senha para continuar.'); return; }
-  
-  if(currentRole === 'vendedor_pf') {
-    currentUser = { name:'Roberto Silva (Vendedor PF)', role:'Vendedor · Pessoa Física', initials:'RS' };
-  } else if(currentRole === 'vendedor_pj') {
-    currentUser = { name:'Corretora Silva', role:'Corretor · Pessoa Jurídica', initials:'CS' };
-  } else {
-    currentUser = { name:'Administrador WeLife', role:'Super Admin · WeLife', initials:'AD' };
+
+  // ✏️ ALTERE AQUI: coloque os usuários e senhas que você quer aceitar
+  const usuarios = [
+    { doc: '000.000.000-00', senha: 'admin123', role: 'admin', name: 'Administrador WeLife', roleLabel: 'Super Admin · WeLife', initials: 'AD' },
+    { doc: '111.111.111-11', senha: 'vendedor1', role: 'vendedor_pf', name: 'Roberto Silva', roleLabel: 'Vendedor · Pessoa Física', initials: 'RS' },
+    { doc: '22.222.222/0001-22', senha: 'corretora1', role: 'vendedor_pj', name: 'Corretora Silva', roleLabel: 'Corretor · Pessoa Jurídica', initials: 'CS' },
+  ];
+
+  const usuario = usuarios.find(u => u.doc === doc && u.senha === pw && u.role === currentRole);
+
+  if (!usuario) {
+    alert('Usuário ou senha incorretos. Verifique os dados e tente novamente.');
+    return;
   }
-  
+
+  currentUser = { name: usuario.name, role: usuario.roleLabel, initials: usuario.initials };
+
   document.getElementById('sidebar-avatar').textContent = currentUser.initials;
   document.getElementById('sidebar-name').textContent = currentUser.name;
   document.getElementById('sidebar-role').textContent = currentUser.role;
-  
+
   document.getElementById('login-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   showToast('Bem-vindo ao Portal WeLife! 👋');
